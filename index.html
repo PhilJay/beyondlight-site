@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/outfit.woff2" as="font" type="font/woff2">
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body data-root="">
 <a class="skip" href="#main">Skip to content</a>
@@ -148,27 +148,39 @@
 
   <!-- ============ MAYA ============ -->
   <section class="section" id="maya" aria-labelledby="maya-title">
-    <div class="wrap maya">
-      <figure class="maya-video-card reveal" style="margin:0">
-        <video controls playsinline preload="metadata" poster="assets/maya-intro-poster.jpg" width="1280" height="720" aria-label="Maya Solis introducing Beyond Light">
-          <source src="assets/maya-intro.mp4" type="video/mp4">
-        </video>
-        <figcaption class="maya-video-cap">
-          <span><b>Maya Solis</b> · Channel Intro</span>
-          <span>0:14</span>
-        </figcaption>
-      </figure>
-      <div class="reveal maya-copy">
-        <div class="maya-head">
-          <span class="kicker gold">Meet your host</span>
-          <h2 id="maya-title">Maya Solis</h2>
+    <div class="wrap">
+      <div class="maya-card reveal">
+        <div class="maya-top">
+          <figure class="maya-figure portrait" style="margin:0">
+            <picture>
+              <source type="image/webp" srcset="assets/maya-solis-portrait.webp">
+              <img src="assets/maya-solis-portrait.jpg" alt="Maya Solis, host of Beyond Light, in a dark flight suit aboard a spacecraft with Earth visible through the window" width="210" height="262" loading="lazy">
+            </picture>
+          </figure>
+          <div class="maya-copy">
+            <div class="maya-head">
+              <span class="kicker gold">Meet your host</span>
+              <h2 id="maya-title">Maya Solis</h2>
+            </div>
+            <blockquote class="quote">“I've always been fascinated by the sheer vastness and beauty of space — and I'm here to share that passion with you.”</blockquote>
+            <p>Maya is the storyteller behind Beyond Light. From strange worlds and cosmic physics to the true scale of space, she turns mind-bending astronomy into visual stories you can actually feel.</p>
+            <p>Sometimes she's on screen, looking out at the stars with you; sometimes her voice simply guides the journey. Either way, the goal is the same: real science, captivating visuals and genuine cosmic awe.</p>
+            <a class="btn btn-ghost" href="https://www.youtube.com/@BeyondLightSpace" target="_blank" rel="noopener">Watch Maya on YouTube
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
         </div>
-        <blockquote class="quote">“I've always been fascinated by the sheer vastness and beauty of space — and I'm here to share that passion with you.”</blockquote>
-        <p>Maya is the storyteller behind Beyond Light. From strange worlds and cosmic physics to the true scale of space, she turns mind-bending astronomy into visual stories you can actually feel.</p>
-        <p>Sometimes she's on screen, looking out at the stars with you; sometimes her voice simply guides the journey. Either way, the goal is the same: real science, captivating visuals and genuine cosmic awe.</p>
-        <a class="btn btn-ghost" href="https://www.youtube.com/@BeyondLightSpace" target="_blank" rel="noopener">Watch Maya on YouTube
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
+        <div class="maya-intro-wrap">
+          <div class="maya-intro-head">
+            <span class="kicker">Channel intro</span>
+            <span class="maya-intro-dur">0:14 · With sound</span>
+          </div>
+          <div class="maya-video-frame">
+            <video controls playsinline preload="metadata" poster="assets/maya-intro-poster.jpg" aria-label="Maya Solis introducing Beyond Light">
+              <source src="assets/maya-intro.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
       </div>
     </div>
   </section>
