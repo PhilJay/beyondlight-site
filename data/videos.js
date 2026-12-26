@@ -1,0 +1,62 @@
+/*
+ * Beyond Light — video catalogue
+ * Add a new video by appending one object to this list. The home page grid and
+ * the "More journeys" strip on episode pages are rendered from it.
+ *
+ * Fields:
+ *   id        unique slug
+ *   title     video title
+ *   type      "episode" (full-length 16:9) or "short" (vertical Short)
+ *   status    "coming-soon" | "upcoming" | "published"
+ *   episode   label such as "Episode 01" (optional)
+ *   duration  runtime label such as "7:05" (optional)
+ *   series    series label (optional)
+ *   summary   one or two sentences for the card
+ *   thumb     thumbnail path relative to the site root (optional; omit for a placeholder)
+ *   page      landing-page path relative to the site root (optional)
+ *   youtube   full YouTube URL once published (optional)
+ *   featured  true to make the card span two columns
+ */
+window.BL_VIDEOS = [
+  {
+    id: "ep01-speed-of-light",
+    title: "How Slow Is the Speed of Light?",
+    type: "episode",
+    status: "coming-soon",
+    episode: "Episode 01",
+    duration: "7:05",
+    series: "Real-Scale Series",
+    summary: "Light crosses the room before you can blink — yet at true scale, watch it leave the Sun and it barely seems to move. A journey from Earth to the edge of what light can ever reach.",
+    thumb: "assets/ep01-thumbnail.jpg",
+    page: "videos/ep01-speed-of-light.html",
+    featured: true
+  },
+  {
+    id: "voyager-1-distance",
+    title: "How Far Away Is Voyager 1, Really?",
+    type: "episode",
+    status: "upcoming",
+    series: "Real-Scale Series",
+    summary: "Nearly five decades of nonstop flight, drawn at true scale — and how long its signal takes to call home.",
+    placeholder: "In production"
+  },
+  {
+    id: "asteroid-belt-empty",
+    title: "How Empty Is the Asteroid Belt?",
+    type: "episode",
+    status: "upcoming",
+    series: "Real-Scale Series",
+    summary: "Movie scenes show a maze of tumbling rocks. At real distances, the belt looks very different.",
+    placeholder: "In production"
+  },
+  {
+    id: "short-light-around-earth",
+    title: "Light Circles Earth 7.5 Times a Second",
+    type: "short",
+    status: "upcoming",
+    duration: "0:45",
+    series: "Short",
+    summary: "A quick, satisfying look at just how fast light feels on human scales — before we step outside.",
+    placeholder: "In production"
+  }
+];
