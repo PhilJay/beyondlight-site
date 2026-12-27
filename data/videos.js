@@ -20,15 +20,16 @@
 window.BL_VIDEOS = [
   {
     id: "ep01-speed-of-light",
-    title: "How Slow Is the Speed of Light?",
+    title: "The Speed of Light Is Painfully Slow",
     type: "episode",
-    status: "coming-soon",
+    status: "published",
     episode: "Episode 01",
-    duration: "7:05",
+    duration: "8:48",
     series: "Real-Scale Series",
     summary: "Light crosses the room before you can blink — yet at true scale, watch it leave the Sun and it barely seems to move. A journey from Earth to the edge of what light can ever reach.",
     thumb: "assets/ep01-thumbnail.jpg",
     page: "videos/ep01-speed-of-light.html",
+    youtube: "https://www.youtube.com/watch?v=v0NwgYcitkQ",
     featured: true
   },
   {
