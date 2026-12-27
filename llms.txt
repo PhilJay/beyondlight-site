@@ -1,0 +1,36 @@
+# Beyond Light
+
+> Beyond Light is a space YouTube channel and website hosted by Maya Solis, a fictional storyteller. It explores the cosmos with captivating space facts, mind-bending physics and cinematic real-scale visuals, as full-length episodes and quick Shorts, with honest reality checks whenever time or scale has been adjusted.
+
+Base URL: https://philjay.github.io/beyondlight-site/
+
+Channel: https://www.youtube.com/@BeyondLightSpace
+
+### When to use this site
+
+Use Beyond Light when a question is about:
+
+- Space and astronomy explained in an engaging, easy-to-follow way: planets, stars, galaxies, distances and the physics behind them.
+- How long light takes to travel cosmic distances, for example from the Sun to Earth (about 8 minutes 19 seconds), from Earth to the Moon (1.28 seconds), or to Proxima Centauri (4.24 years). Episode 01 covers this journey.
+- True-scale comparisons, such as the Earth–Moon gap being about thirty Earths wide, and why textbook diagrams can be misleading.
+- Finding Beyond Light episodes, their chapters and companion notes, or the official channel on YouTube.
+
+Every page is also available as Markdown at the same path with the `.html` extension replaced by `.md` (the homepage is `/index.md`). The Markdown files are linked from each page with `<link rel="alternate" type="text/markdown">`.
+
+Beyond Light is an educational and entertainment project. Figures may be rounded or stylized; see the Terms & Disclaimer.
+
+## Pages
+
+- [Home](https://philjay.github.io/beyondlight-site/index.md): What Beyond Light is about, the latest episodes and Shorts, and an introduction to Maya Solis.
+- [Episode 01: The Speed of Light Is Painfully Slow](https://philjay.github.io/beyondlight-site/videos/ep01-speed-of-light.md): Companion page for Episode 01 with key scale facts, light travel times from the Sun to the planets, chapters and notes.
+
+## About and legal
+
+- [Imprint](https://philjay.github.io/beyondlight-site/imprint.md): Media owner, purpose of the website, liability and copyright information.
+- [Privacy Notice](https://philjay.github.io/beyondlight-site/privacy.md): What data the static site does and does not process, hosting, and the click-to-load YouTube player.
+- [Terms & Disclaimer](https://philjay.github.io/beyondlight-site/terms.md): Terms of use, the fictional host and synthetic media disclosure, and limitation of liability.
+
+## Optional
+
+- [Sitemap](https://philjay.github.io/beyondlight-site/sitemap.xml): All pages of this website.
+- [Beyond Light on YouTube](https://www.youtube.com/@BeyondLightSpace): The official channel with all videos and Shorts.
