@@ -276,7 +276,7 @@ a.card:hover .card-link svg{transform:translateX(4px)}
 .footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;align-items:start}
 .footer .brand img{height:24px}
 .footer p.tag{color:var(--muted);font-size:15px;max-width:340px;margin:18px 0 0}
-.footer h4{font-family:var(--mono);font-weight:400;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.footer h3{font-family:var(--mono);font-weight:400;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
 .footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .footer ul a{color:var(--ink-2);font-size:15px;transition:color .2s}
 .footer ul a:hover{color:#fff}
@@ -553,4 +553,114 @@ table.scale tr:last-child td{border-bottom:0}
 @media (max-width: 640px) {
   .legal-page { padding: 108px 0 72px; }
   .legal-card { padding: 24px; }
+}
+
+/* ---------- Mobile polish (phones) ---------- */
+/* Long URLs / emails on legal pages must never force horizontal scroll */
+.legal-card, .legal-card a, .sources, .prose { overflow-wrap: anywhere; }
+
+@media (max-width: 900px) {
+  /* Order: wordmark — Subscribe — menu button (menu at the far right) */
+  .nav .wrap { gap: 12px; }
+  .nav .btn-sm.nav-sub { order: 2; margin-left: auto; }
+  .nav .nav-toggle { order: 3; margin-left: 0; flex: none; width: 44px; height: 44px; }
+  .nav nav[aria-label="Primary"] { order: 4; margin-left: 0; }
+}
+
+@media (max-width: 620px) {
+  :root { --nav-h: 64px; }
+  .wrap, .hero-inner { width: calc(100% - 40px); }
+  .brand img { height: 17px; }
+  .nav .btn-sm.nav-sub { width: 44px; height: 44px; padding: 0; border-radius: 50%; }
+  .nav .btn-sm.nav-sub svg { width: 20px; height: 20px; }
+
+  .hero-inner { padding-top: calc(var(--nav-h) + 24px); padding-bottom: 48px; }
+  .hero h1 { font-size: clamp(40px, 11.6vw, 48px); line-height: 1.04; margin-bottom: 16px; }
+  .hero p.lead { font-size: 16.5px; line-height: 1.6; margin-bottom: 28px; }
+  .hero-cta { flex-direction: column; align-items: stretch; gap: 12px; }
+  .hero-cta .btn { width: 100%; height: 52px; }
+
+  /* Sections */
+  .section { padding: 72px 0; }
+  #maya.section { padding: 40px 0; }
+  .section-head { gap: 20px; margin-bottom: 32px; }
+  .section-head h2 { font-size: clamp(30px, 8.6vw, 36px); }
+  .tabs { display: flex; width: 100%; }
+  .tab { flex: 1; padding: 10px 8px; font-size: 14px; white-space: nowrap; }
+
+  /* Cards */
+  .card-body { padding: 18px 18px 20px; }
+  .card.featured h3 { font-size: 23px; }
+  .badge { top: 12px; left: 12px; }
+  .badge.short { left: auto; right: 12px; }
+
+  /* Pillars: less oversized padding on phones */
+  .pillar { padding: 32px 4px 34px; }
+  .pillar .ico { margin: 18px 0 18px; }
+  .pillar h3 { font-size: 22px; }
+
+  /* Reality check */
+  .reality { margin-top: 48px; padding: 28px 20px; border-radius: 20px; }
+  .scale-row { grid-template-columns: 92px 1fr; gap: 12px; }
+
+  /* Subscribe band */
+  .subscribe { border-radius: 22px; min-height: 0; }
+  .subscribe-inner { padding: 40px 22px; }
+  .subscribe p { font-size: 16.5px; }
+  .subscribe .btn { width: 100%; }
+
+  /* Footer */
+  .footer { margin-top: 80px; padding: 44px 0 32px; }
+  .footer .wrap { gap: 32px; }
+  .copy { margin-top: 12px; gap: 10px; }
+
+  /* Episode page */
+  .ep-top { padding-top: 24px; }
+  .showcase { border-radius: 18px; }
+  .showcase .play-lg { width: 60px; height: 60px; top: 44%; }
+  .showcase .play-lg svg { width: 24px; height: 24px; }
+  .showcase .yt-badge { display: none; }
+  .showcase .soon-badge { left: 12px; top: 12px; }
+  .showcase .dur { right: 12px; top: 12px; }
+  .ep-title { padding-top: 32px; gap: 24px; }
+  .ep-title h1 { font-size: clamp(32px, 9.2vw, 38px); }
+  .ep-title .sub { font-size: 17px; }
+  .ep-actions .btn { width: 100%; }
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .fact { padding: 22px 20px; }
+  .fact .route { margin-bottom: 12px; }
+  .prose { font-size: 17px; line-height: 1.75; }
+  .prose blockquote { font-size: 22px; padding-left: 18px; margin: 28px 0; }
+  .note { padding: 16px 16px; gap: 12px; }
+
+  /* Planet table: show all three columns without sideways scrolling */
+  table.scale { min-width: 0; font-size: 14px; }
+  table.scale th, table.scale td { padding: 12px 10px; }
+  table.scale th { font-size: 10px; letter-spacing: .1em; }
+  table.scale td.num { font-size: 12px; white-space: nowrap; }
+  table.scale th:first-child, table.scale td:first-child { padding-left: 14px; }
+  table.scale th:last-child, table.scale td:last-child { padding-right: 14px; text-align: right; }
+  .eyebrow { letter-spacing: .16em; }
+  .ep-title .eyebrow { line-height: 1.5; }
+
+  /* Legal pages */
+  .legal-page { padding: 40px 0 64px; }
+  .legal-wrap { padding: 0 20px; }
+  .legal-card { padding: 24px 20px; border-radius: 18px; }
+  .legal-page h1 { font-size: 32px; }
+}
+
+@media (max-width: 780px) {
+  /* Maya: centered portrait above the copy; intro video bleeds to the card edges */
+  .maya-card { padding: 24px 20px 0; overflow: hidden; }
+  .maya-top { gap: 22px; justify-items: start; }
+  .maya-card .portrait { width: 156px; justify-self: center; }
+  .maya-card .quote { margin: 18px 0 20px; }
+  .maya-intro-wrap { margin: 28px -20px 0; padding: 22px 0 0; }
+  .maya-intro-head { padding: 0 20px; margin-bottom: 14px; }
+  .maya-video-frame { border-radius: 0; border-left: 0; border-right: 0; border-bottom: 0; box-shadow: none; }
+}
+
+@media (max-width: 360px) {
+  table.scale th, table.scale td { padding: 10px 6px; }
 }

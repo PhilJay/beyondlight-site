@@ -8,9 +8,20 @@
   /* Navbar background on scroll + mobile menu */
   var nav = document.querySelector(".nav");
   if (nav) {
-    var onScroll = function () { nav.classList.toggle("is-scrolled", window.scrollY > 12); };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    /* Scrolled state via IntersectionObserver on a 12px sentinel: no scroll reads, no forced reflow */
+    if ("IntersectionObserver" in window) {
+      var sentinel = document.createElement("div");
+      sentinel.setAttribute("aria-hidden", "true");
+      sentinel.style.cssText = "position:absolute;top:0;left:0;width:1px;height:12px;pointer-events:none;visibility:hidden";
+      document.body.prepend(sentinel);
+      new IntersectionObserver(function (entries) {
+        nav.classList.toggle("is-scrolled", !entries[0].isIntersecting);
+      }).observe(sentinel);
+    } else {
+      var onScroll = function () { nav.classList.toggle("is-scrolled", window.scrollY > 12); };
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+    }
     var toggle = nav.querySelector(".nav-toggle");
     if (toggle) {
       toggle.addEventListener("click", function () {
@@ -56,10 +67,14 @@
     var cls = "card reveal" + (v.featured && !opts.compact ? " featured" : "") + (v.type === "short" ? " is-short" : "") + (v.thumb ? "" : " is-placeholder");
     var thumb;
     if (v.thumb) {
-      thumb = '<img src="' + esc(root + v.thumb) + '" alt="' + esc(v.title) + ' — thumbnail" loading="lazy" width="1280" height="720">';
+      var tbase = esc(root + v.thumb.replace(/\.(jpe?g|png|webp)$/i, ""));
+      var tset = [400, 480, 640, 720, 800, 960, 1200, 1280].map(function (w) { return tbase + "-" + w + ".webp " + w + "w"; }).join(", ");
+      var tsizes = v.featured ? "(max-width: 620px) calc(100vw - 42px), (max-width: 1080px) calc(100vw - 48px), 790px" : "(max-width: 620px) calc(100vw - 42px), (max-width: 1080px) calc(50vw - 37px), 383px";
+      if (related0) tsizes = "(max-width: 620px) calc(100vw - 42px), (max-width: 1080px) calc(50vw - 37px), 383px";
+      thumb = '<img src="' + esc(root + v.thumb) + '" srcset="' + tset + '" sizes="' + tsizes + '" alt="' + esc(v.title) + ' — thumbnail" loading="lazy" decoding="async" width="1280" height="720">';
     } else {
       thumb = '<div class="ph">' + orbitSvg(i + 1) +
-        '<div class="ph-label"><span class="ph-icon"><img src="' + root + 'assets/logo/icon-512.png" alt="" width="34" height="34"></span>' +
+        '<div class="ph-label"><span class="ph-icon"><img src="' + root + 'assets/logo/icon-64.webp" srcset="' + root + 'assets/logo/icon-40.webp 40w, ' + root + 'assets/logo/icon-64.webp 64w, ' + root + 'assets/logo/icon-72.webp 72w, ' + root + 'assets/logo/icon-104.webp 104w, ' + root + 'assets/logo/icon-128.webp 128w" sizes="34px" alt="" width="34" height="34" loading="lazy" decoding="async"></span>' +
         '<span class="ph-text">' + esc(v.placeholder || "In production") + '</span></div></div>';
     }
     var meta = [];
@@ -82,6 +97,13 @@
   }
 
   var videos = window.BL_VIDEOS || [];
+  var related0 = !!document.getElementById("related-grid");
+
+  /* Video poster: pick a size that matches the rendered video (poster has no srcset) */
+  document.querySelectorAll("video[data-poster-sm]").forEach(function (v) {
+    var small = window.matchMedia("(max-width: 780px)").matches || (window.innerWidth * (window.devicePixelRatio || 1) <= 800);
+    v.poster = v.getAttribute(small ? "data-poster-sm" : "data-poster-lg");
+  });
 
   /* Home grid */
   var grid = document.getElementById("video-grid");
