@@ -23,6 +23,7 @@ Beyond Light is an educational and entertainment project. Figures may be rounded
 
 - [Home](https://philjay.github.io/beyondlight-site/index.md): What Beyond Light is about, the latest episodes and Shorts, and an introduction to Maya Solis.
 - [Episode 01: The Speed of Light Is Painfully Slow](https://philjay.github.io/beyondlight-site/videos/ep01-speed-of-light.md): Companion page for Episode 01 with key scale facts, light travel times from the Sun to the planets, chapters and notes.
+- [Episode 02: Why Time Slows Down](https://philjay.github.io/beyondlight-site/videos/ep02-time-dilation.md): Companion page for Episode 02 with key facts on how speed and gravity slow time, from spacecraft and GPS satellites to white dwarfs, neutron stars and the black hole Sagittarius A*, plus chapters and notes.
 
 ## About and legal
 

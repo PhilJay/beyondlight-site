@@ -8,6 +8,7 @@ BASE = "https://philjay.github.io/beyondlight-site/"
 PAGES = {
     "index.html": "index.md",
     "videos/ep01-speed-of-light.html": "videos/ep01-speed-of-light.md",
+    "videos/ep02-time-dilation.html": "videos/ep02-time-dilation.md",
     "imprint.html": "imprint.md",
     "privacy.html": "privacy.md",
     "terms.html": "terms.md",

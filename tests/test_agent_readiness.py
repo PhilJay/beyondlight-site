@@ -19,6 +19,7 @@ BASE = "https://philjay.github.io/beyondlight-site/"
 PAGES = {
     "index.html": "index.md",
     "videos/ep01-speed-of-light.html": "videos/ep01-speed-of-light.md",
+    "videos/ep02-time-dilation.html": "videos/ep02-time-dilation.md",
     "imprint.html": "imprint.md",
     "privacy.html": "privacy.md",
     "terms.html": "terms.md",
@@ -188,6 +189,12 @@ class StructuredDataTest(unittest.TestCase):
         self.assertEqual(v["name"], "The Speed of Light Is Painfully Slow")
         self.assertEqual(v["duration"], "PT8M48S")
         self.assertIn("v0NwgYcitkQ", v["url"])
+
+    def test_episode_02_video_object(self):
+        v = self.graph("videos/ep02-time-dilation.html")[0]
+        self.assertEqual(v["@type"], "VideoObject")
+        self.assertEqual(v["name"], "Why Time Slows Down")
+        self.assertEqual(v["duration"], "PT14M56S")
 
     def test_every_page_has_canonical_lang_and_description(self):
         for page in PAGES:

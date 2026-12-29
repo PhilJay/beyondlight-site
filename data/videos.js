@@ -33,6 +33,19 @@ window.BL_VIDEOS = [
     featured: true
   },
   {
+    id: "ep02-time-dilation",
+    title: "Why Time Slows Down",
+    type: "episode",
+    status: "published",
+    episode: "Episode 02",
+    duration: "14:56",
+    series: "Real-Scale Series",
+    summary: "A second here is a second anywhere — or is it? Carry one clock toward the speed of light and down into deeper and deeper gravity, and watch it fall behind the clock left far away.",
+    thumb: "assets/ep02-thumbnail.jpg",
+    page: "videos/ep02-time-dilation.html",
+    youtube: "https://www.youtube.com/watch?v=I6D-dQ3_jZs"
+  },
+  {
     id: "voyager-1-distance",
     title: "How Far Away Is Voyager 1, Really?",
     type: "episode",

@@ -20,6 +20,14 @@ Episode 01 Full Episode
 
 Light crosses the room before you can blink — yet at true scale, watch it leave the Sun and it barely seems to move.
 
+![Episode 02 thumbnail: a black hole with a glowing amber disk beside a clock, with the words Time stops here](https://philjay.github.io/beyondlight-site/assets/ep02-thumbnail.jpg) 14:56
+
+Episode 02 Full Episode
+
+### Why Time Slows Down
+
+A second here is a second anywhere — or is it? Carry one clock toward the speed of light and into deeper gravity, and watch it fall behind.
+
 What Beyond Light is about
 
 ## Space, told with wonder & honesty
