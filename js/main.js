@@ -72,7 +72,7 @@
       var tbase = esc(root + v.thumb.replace(/\.(jpe?g|png|webp)$/i, ""));
       var widths = v.thumbWidths || (/\.webp$/i.test(v.thumb) ? [] : [400, 480, 640, 720, 800, 960, 1200, 1280]);
       var tset = widths.map(function (w) { return tbase + "-" + w + ".webp " + w + "w"; }).join(", ");
-      var tsizes = short ? "(max-width: 620px) 62vw, (max-width: 1080px) 30vw, 270px" : "(max-width: 620px) 86vw, (max-width: 1080px) 60vw, 588px";
+      var tsizes = short ? "(max-width: 620px) 78vw, (max-width: 1080px) 30vw, 270px" : "(max-width: 620px) 86vw, (max-width: 1248px) 82vw, 984px";
       if (opts.compact) tsizes = "(max-width: 620px) calc(100vw - 42px), (max-width: 1080px) calc(50vw - 37px), 383px";
       thumb = '<img src="' + esc(root + v.thumb) + '"' + (tset ? ' srcset="' + tset + '" sizes="' + tsizes + '"' : "") +
         ' alt="' + esc(v.title) + ': thumbnail" loading="lazy" decoding="async" width="' + (short ? 480 : 1280) + '" height="' + (short ? 853 : 720) + '">';
@@ -142,6 +142,7 @@
       }
       function update() {
         var max = track.scrollWidth - track.clientWidth;
+        if (group.hidden) return;
         controls.hidden = max <= 2;
         prev.setAttribute("aria-disabled", track.scrollLeft <= 2 ? "true" : "false");
         next.setAttribute("aria-disabled", track.scrollLeft >= max - 2 ? "true" : "false");
@@ -179,7 +180,7 @@
         var empty = !group.querySelector(".card");
         group.hidden = empty || !(f === "all" || (f === "episodes" && type === "episode") || (f === "shorts" && type === "short"));
       });
-      grid.setAttribute("aria-labelledby", tab.id);
+      if (grid.getAttribute("role") === "tabpanel") grid.setAttribute("aria-labelledby", tab.id);
       updates.forEach(function (u) { u(); });
     }
     tabs.forEach(function (tab, i) {
@@ -240,8 +241,31 @@
     if (playBtn) playBtn.addEventListener("click", start);
   }
 
-  /* Reveal on scroll */
-  var reveals = document.querySelectorAll(".reveal");
+  /* Reveal on scroll, including sections skipped by fast scrolling or anchor links */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  function showPassedReveals() {
+    reveals = reveals.filter(function (el) {
+      if (el.classList.contains("in")) return false;
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.94) {
+        el.classList.add("in");
+        return false;
+      }
+      return true;
+    });
+    if (!reveals.length) {
+      window.removeEventListener("scroll", scheduleReveals);
+      window.removeEventListener("resize", scheduleReveals);
+    }
+  }
+  var revealQueued = false;
+  function scheduleReveals() {
+    if (revealQueued) return;
+    revealQueued = true;
+    window.requestAnimationFrame(function () {
+      revealQueued = false;
+      showPassedReveals();
+    });
+  }
   if ("IntersectionObserver" in window && reveals.length) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
@@ -249,6 +273,9 @@
       });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
     reveals.forEach(function (el) { io.observe(el); });
+    window.addEventListener("scroll", scheduleReveals, { passive: true });
+    window.addEventListener("resize", scheduleReveals);
+    showPassedReveals();
   } else {
     reveals.forEach(function (el) { el.classList.add("in"); });
   }

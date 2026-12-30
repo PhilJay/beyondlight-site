@@ -709,3 +709,16 @@ table.scale tr:last-child td{border-bottom:0}
 .moon-check .reality{margin:0}
 .moon-check .reality h2{font-size:clamp(26px,2.4vw,34px);margin:12px 0 14px}
 .related .grid:has(> .card:only-child){grid-template-columns:minmax(0,588px)}
+
+/* Keep both video rows horizontally scrollable at every width. */
+.video-track{display:flex;flex-flow:row nowrap;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory}
+.video-track-episode>.card{flex:0 0 82%;width:82%}
+.video-track-short>.card{flex:0 0 calc((100% - 96px)/4.35)}
+@media(max-width:1080px){
+.video-track-episode>.card{flex:0 0 80%;width:80%}
+.video-track-short>.card{flex:0 0 calc((100% - 72px)/3.2)}
+}
+@media(max-width:620px){
+.video-track-episode>.card{flex:0 0 85%;width:85%}
+.video-track-short>.card{flex:0 0 78%;width:78%}
+}

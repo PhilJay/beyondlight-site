@@ -40,6 +40,18 @@ class VideoCatalogueTest(unittest.TestCase):
             self.assertGreater(height, width)
         self.assertEqual(positions, sorted(positions))
 
+    def test_initial_tabs(self):
+        self.assertNotIn('data-filter="all"', self.html)
+        self.assertEqual(re.findall(r'data-filter="([^"]+)"', self.html), ["episodes", "shorts"])
+        episodes = re.search(r'<button[^>]+id="filter-episodes"[^>]*>', self.html).group(0)
+        shorts = re.search(r'<button[^>]+id="filter-shorts"[^>]*>', self.html).group(0)
+        self.assertIn('aria-selected="true"', episodes)
+        self.assertIn('aria-controls="panel-episodes"', episodes)
+        self.assertIn('aria-selected="false"', shorts)
+        self.assertIn('aria-controls="panel-shorts"', shorts)
+        panel = re.search(r'<div[^>]+id="panel-shorts"[^>]*>', self.html).group(0)
+        self.assertIn(" hidden", panel)
+
     def test_episode_cards_are_equal(self):
         cards = re.findall(r'<a class="([^"]+)" data-type="episode"', self.html)
         self.assertGreaterEqual(len(cards), 2)
