@@ -1,4 +1,4 @@
-> Beyond Light explores the cosmos with captivating space facts, mind-bending physics, and cinematic real-scale visuals. Full-length journeys and quick Shorts, hosted by Maya Solis.
+> Beyond Light explores the cosmos with captivating space facts, mind-bending physics, and cinematic real-scale visuals. Full-length journeys and quick Shorts, narrated by Maya Solis.
 
 Markdown version of https://beyond-light.space/ · [llms.txt](https://beyond-light.space/llms.txt) · [Sitemap](https://beyond-light.space/sitemap.xml)
 
@@ -110,17 +110,15 @@ Whenever scale matters, we show planets, stars and distances in true proportion,
 
 When a shot is sped up, slowed down or enlarged to be visible, we say so, and show you what it actually looks like in real time, at real size.
 
-Meet your host
+The voice of Beyond Light
 
 ## Maya Solis
 
 > “I've always been fascinated by the sheer vastness and beauty of space — and I'm here to share that passion with you.”
 
-Maya is the storyteller behind Beyond Light. From strange worlds and cosmic physics to the true scale of space, she turns mind-bending astronomy into visual stories you can actually feel.
+Maya is the narrator of Beyond Light. From strange worlds and cosmic physics to the true scale of space, her voice turns mind-bending astronomy into stories you can actually feel.
 
-Sometimes she's on screen, looking out at the stars with you; sometimes her voice simply guides the journey. Either way, the goal is the same: real science, captivating visuals and genuine cosmic awe.
-
-[Watch Maya on YouTube](https://www.youtube.com/@BeyondLightSpace)
+Her narration guides you through every journey, bringing together real science, captivating visuals and genuine cosmic awe.
 
 Channel intro
 

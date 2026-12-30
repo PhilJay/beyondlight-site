@@ -18,7 +18,7 @@ Email: [philjay.librarysup@gmail.com](mailto:philjay.librarysup@gmail.com)
 
 ## Purpose of this website
 
-Beyond Light is an independent educational and entertainment media project dedicated to space, astronomy and cosmic visuals, accompanying the YouTube channel [@BeyondLightSpace](https://www.youtube.com/@BeyondLightSpace). The host persona "Maya Solis" is a fictional, AI-assisted character created for storytelling and does not represent a real person, academic title or institution.
+Beyond Light is an independent educational and entertainment media project dedicated to space, astronomy and cosmic visuals, accompanying the YouTube channel [@BeyondLightSpace](https://www.youtube.com/@BeyondLightSpace). The narrator persona "Maya Solis" is a fictional, AI-generated character created for storytelling and does not represent a real person, academic title or institution.
 
 ## Liability for content
 

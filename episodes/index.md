@@ -1,4 +1,4 @@
-> Watch all full-length Beyond Light episodes, newest first: real-scale journeys through the universe, with space facts and physics explained by Maya Solis.
+> Watch all full-length Beyond Light episodes, newest first: real-scale journeys through the universe, with space facts and physics, narrated by Maya Solis.
 
 Markdown version of https://beyond-light.space/episodes/ · [llms.txt](https://beyond-light.space/llms.txt) · [Sitemap](https://beyond-light.space/sitemap.xml)
 

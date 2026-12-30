@@ -1,6 +1,6 @@
 # Why Time Slows Down — Episode 02 · Beyond Light
 
-> Episode 02 of Beyond Light: why time slows down when you move fast or fall deep into gravity, from a spacecraft near the speed of light and GPS satellites to white dwarfs, neutron stars and the black hole at the center of the Milky Way. With Maya Solis.
+> Episode 02 of Beyond Light: why time slows down when you move fast or fall deep into gravity, from a spacecraft near the speed of light and GPS satellites to white dwarfs, neutron stars and the black hole at the center of the Milky Way. Narrated by Maya Solis.
 
 Markdown version of https://beyond-light.space/videos/ep02-time-dilation.html · [llms.txt](https://beyond-light.space/llms.txt) · [Sitemap](https://beyond-light.space/sitemap.xml)
 
@@ -12,7 +12,7 @@ Episode 02 · Real-Scale Series
 
 # Why Time Slows Down
 
-Maya Solis compares a traveling clock with one left far away, on a near-light-speed spacecraft, GPS satellites, white dwarfs, neutron stars and at the edge of the Milky Way's central black hole.
+In her narration, Maya Solis compares a traveling clock with one left far away, on a near-light-speed spacecraft, GPS satellites, white dwarfs, neutron stars and at the edge of the Milky Way's central black hole.
 
 Episode 02 Full Episode 14:56 16:9 Real-Scale Series
 

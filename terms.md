@@ -24,9 +24,9 @@ Philipp Jahoda, Industriezeile 35, 4020 Linz, Austria, Email: [philjay.librarysu
 
 Beyond Light publishes space-themed videos, articles and visuals for general interest, education and entertainment. While we aim to present astronomy and physics thoughtfully, we do not guarantee that any figure, explanation, simulation, scale visualization or linked source is accurate, complete, error-free or up to date. You use all information strictly at your own risk.
 
-## Fictional host & synthetic media
+## Fictional narrator & synthetic media
 
-Maya Solis is a created, fictional host persona. Visuals, narration and video sequences on Beyond Light may include 3D computer graphics, simulations and AI-assisted imagery or audio produced for creative and educational storytelling.
+Maya Solis is a fictional, AI-generated narrator persona. Visuals, narration and video sequences on Beyond Light may include 3D computer graphics, simulations and AI-assisted imagery or audio produced for creative and educational storytelling.
 
 ## No warranties
 
