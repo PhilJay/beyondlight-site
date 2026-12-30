@@ -14,6 +14,8 @@ Latest videos
 
 ### Full episodes
 
+View all episodes →
+
 ![Why Time Slows Down: thumbnail](https://beyond-light.space/assets/ep02-thumbnail.jpg) 14:56
 
 Episode 02 Full Episode

@@ -23,6 +23,7 @@ PAGES = {
     "imprint.html": "imprint.md",
     "privacy.html": "privacy.md",
     "terms.html": "terms.md",
+    "episodes/index.html": "episodes/index.md",
 }
 
 
@@ -115,7 +116,7 @@ class SitemapTest(unittest.TestCase):
         ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
         self.assertTrue(tree.getroot().tag.endswith("urlset"))
         locs = [e.text for e in tree.findall("s:url/s:loc", ns)]
-        expected = [BASE + (p if p != "index.html" else "") for p in PAGES]
+        expected = [BASE + (p[:-len("index.html")] if p.endswith("index.html") else p) for p in PAGES]
         self.assertEqual(sorted(locs), sorted(expected))
         for lm in tree.findall("s:url/s:lastmod", ns):
             self.assertRegex(lm.text, r"^\d{4}-\d{2}-\d{2}$")

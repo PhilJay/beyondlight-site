@@ -18,6 +18,7 @@ PAGES = [
     "imprint.html",
     "privacy.html",
     "terms.html",
+    "episodes/index.html",
     "404.html",
 ]
 EPISODES = {
@@ -37,7 +38,7 @@ def binary(rel):
 
 
 def page_url(page):
-    return BASE + ("" if page == "index.html" else page)
+    return BASE + (page[:-len("index.html")] if page.endswith("index.html") else page)
 
 
 def local(url):
@@ -45,7 +46,9 @@ def local(url):
     if parts.scheme != "https" or parts.netloc != urlsplit(BASE).netloc:
         raise AssertionError(f"not a site URL: {url}")
     rel = unquote(parts.path).lstrip("/")
-    return rel or "index.html"
+    if not rel or rel.endswith("/"):
+        return rel + "index.html"
+    return rel
 
 
 def png_info(rel):
@@ -168,7 +171,8 @@ class IconsAndManifestTest(unittest.TestCase):
     def test_every_html_page_is_covered(self):
         found = [os.path.relpath(p, ROOT) for p in
                  glob.glob(os.path.join(ROOT, "*.html")) +
-                 glob.glob(os.path.join(ROOT, "videos", "*.html"))]
+                 glob.glob(os.path.join(ROOT, "videos", "*.html")) +
+                 glob.glob(os.path.join(ROOT, "episodes", "*.html"))]
         self.assertEqual(sorted(found), sorted(PAGES))
 
     def test_multi_size_favicon(self):
@@ -325,7 +329,7 @@ class SharingTest(unittest.TestCase):
                     path = local(url)
                     self.assertTrue(os.path.exists(os.path.join(ROOT, path)), url)
 
-                main_type = "VideoObject" if page in EPISODES else "WebPage"
+                main_type = "VideoObject" if page in EPISODES else ("CollectionPage" if page == "episodes/index.html" else "WebPage")
                 main = [n for n in all_nodes if n.get("@type") == main_type]
                 self.assertEqual(len(main), 1)
                 main = main[0]

@@ -72,7 +72,7 @@
       var tbase = esc(root + v.thumb.replace(/\.(jpe?g|png|webp)$/i, ""));
       var widths = v.thumbWidths || (/\.webp$/i.test(v.thumb) ? [] : [400, 480, 640, 720, 800, 960, 1200, 1280]);
       var tset = widths.map(function (w) { return tbase + "-" + w + ".webp " + w + "w"; }).join(", ");
-      var tsizes = short ? "(max-width: 620px) 78vw, (max-width: 1080px) 30vw, 270px" : "(max-width: 620px) 86vw, (max-width: 1248px) 82vw, 984px";
+      var tsizes = short ? "(max-width: 620px) 72vw, (max-width: 1080px) 28vw, 270px" : "(max-width: 620px) 86vw, (max-width: 1248px) 75vw, 900px";
       if (opts.compact) tsizes = "(max-width: 620px) calc(100vw - 42px), (max-width: 1080px) calc(50vw - 37px), 383px";
       thumb = '<img src="' + esc(root + v.thumb) + '"' + (tset ? ' srcset="' + tset + '" sizes="' + tsizes + '"' : "") +
         ' alt="' + esc(v.title) + ': thumbnail" loading="lazy" decoding="async" width="' + (short ? 480 : 1280) + '" height="' + (short ? 853 : 720) + '">';
@@ -107,6 +107,37 @@
     var bd = Date.parse(b.v.published || "") || 0;
     return (bd - ad) || (a.i - b.i);
   }).map(function (item) { return item.v; });
+
+  /* All full episodes archive */
+  function archiveHtml(v, i) {
+    var page = v.page ? root + v.page : (v.youtube || "");
+    var external = !v.page;
+    var extAttrs = ' target="_blank" rel="noopener noreferrer"';
+    var image = "";
+    if (v.thumb) {
+      var base = esc(root + v.thumb.replace(/\.(jpe?g|png|webp)$/i, ""));
+      var widths = v.thumbWidths || (/\.webp$/i.test(v.thumb) ? [] : [400, 480, 640, 720, 800, 960, 1200, 1280]);
+      var set = widths.map(function (w) { return base + "-" + w + ".webp " + w + "w"; }).join(", ");
+      image = '<img src="' + esc(root + v.thumb) + '"' +
+        (set ? ' srcset="' + set + '" sizes="(max-width: 780px) calc(100vw - 38px), 660px"' : "") +
+        ' alt="' + esc(v.title) + ': thumbnail" width="1280" height="720" ' +
+        (i === 0 ? 'fetchpriority="high"' : 'loading="lazy"') + ' decoding="async">';
+    }
+    var media = image ? '<a class="archive-media" href="' + esc(page) + '" tabindex="-1" aria-hidden="true"' +
+      (external ? extAttrs : "") + ">" + image +
+      (v.duration ? '<span class="dur">' + esc(v.duration) + "</span>" : "") + "</a>" :
+      '<div class="archive-media"></div>';
+    var links = "";
+    if (v.page) links += '<a class="btn btn-gold btn-sm" href="' + esc(page) + '">View episode page</a>';
+    if (v.youtube) links += '<a class="btn ' + (v.page ? "btn-ghost" : "btn-gold") + ' btn-sm" href="' + esc(v.youtube) + '"' + extAttrs + '>Watch on YouTube<span class="sr-only">: ' + esc(v.title) + " (opens in a new tab)</span></a>";
+    return '<li class="archive-item" data-video="' + esc(v.id) + '">' + media +
+      '<div class="archive-body"><div class="meta-row">' +
+      '<span class="ep">' + esc(v.episode || "Full Episode") + "</span>" +
+      (v.duration ? '<span class="dot"></span><span>Duration: ' + esc(v.duration) + "</span>" : "") +
+      '</div><h2><a href="' + esc(page) + '"' + (external ? extAttrs : "") + ">" + esc(v.title) + "</a></h2>" +
+      (v.summary ? "<p>" + esc(v.summary) + "</p>" : "") +
+      '<div class="archive-actions">' + links + "</div></div></li>";
+  }
 
   /* Video poster: pick a size that matches the rendered video (poster has no srcset) */
   document.querySelectorAll("video[data-poster-sm]").forEach(function (v) {
@@ -162,6 +193,100 @@
           track.scrollTo({ left: e.key === "Home" ? 0 : track.scrollWidth, behavior: reduced.matches ? "auto" : "smooth" });
         }
       });
+      /* Mouse dragging; touch and pen keep native scrolling. */
+      var drag = null;
+      var suppressClick = false;
+      var settleTimer = null;
+
+      function finishSettling() {
+        window.clearTimeout(settleTimer);
+        settleTimer = null;
+        track.classList.remove("is-dragging");
+      }
+
+      function onDragMove(e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        if (e.pointerType === "mouse" && (e.buttons & 1) === 0) {
+          endDrag(e);
+          return;
+        }
+        var dx = e.clientX - drag.x;
+        var dy = e.clientY - drag.y;
+        if (!drag.active) {
+          if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+          drag.active = true;
+          suppressClick = true;
+          track.classList.add("is-dragging");
+          try { track.setPointerCapture(e.pointerId); } catch (err) {}
+          if (window.getSelection) window.getSelection().removeAllRanges();
+        }
+        e.preventDefault();
+        track.scrollLeft = Math.max(0, Math.min(drag.max, drag.left - dx));
+      }
+
+      function clearDrag() {
+        if (drag) {
+          try {
+            if (track.hasPointerCapture(drag.id)) track.releasePointerCapture(drag.id);
+          } catch (err) {}
+        }
+        drag = null;
+        window.removeEventListener("pointermove", onDragMove);
+        window.removeEventListener("pointerup", endDrag);
+        window.removeEventListener("pointercancel", endDrag);
+        window.removeEventListener("blur", endDrag);
+      }
+
+      function endDrag(e) {
+        if (!drag) return;
+        if (e && e.type !== "blur" && e.pointerId !== drag.id) return;
+        var active = drag.active;
+        clearDrag();
+        if (!active) return;
+        var width = step();
+        var max = Math.max(0, track.scrollWidth - track.clientWidth);
+        var target = Math.round(track.scrollLeft / width) * width;
+        if (Math.abs(max - track.scrollLeft) < Math.abs(target - track.scrollLeft)) target = max;
+        target = Math.max(0, Math.min(max, target));
+        finishSettling();
+        if (!reduced.matches && Math.abs(target - track.scrollLeft) > 1) {
+          track.classList.add("is-dragging");
+          track.scrollTo({ left: target, behavior: "smooth" });
+          settleTimer = window.setTimeout(finishSettling, 450);
+        } else {
+          track.scrollTo({ left: target, behavior: "auto" });
+        }
+      }
+
+      track.addEventListener("pointerdown", function (e) {
+        suppressClick = false;
+        if (e.pointerType !== "mouse" || e.button !== 0 || !e.isPrimary) return;
+        if (drag) clearDrag();
+        finishSettling();
+        drag = {
+          id: e.pointerId,
+          x: e.clientX,
+          y: e.clientY,
+          left: track.scrollLeft,
+          max: Math.max(0, track.scrollWidth - track.clientWidth),
+          active: false
+        };
+        window.addEventListener("pointermove", onDragMove, { passive: false });
+        window.addEventListener("pointerup", endDrag);
+        window.addEventListener("pointercancel", endDrag);
+        window.addEventListener("blur", endDrag);
+      });
+      track.addEventListener("dragstart", function (e) { e.preventDefault(); });
+      track.addEventListener("click", function (e) {
+        if (suppressClick && e.detail !== 0) {
+          e.preventDefault();
+          e.stopPropagation();
+          e.stopImmediatePropagation();
+        }
+        suppressClick = false;
+      }, true);
+      track.addEventListener("wheel", finishSettling, { passive: true });
+
       if ("ResizeObserver" in window) new ResizeObserver(update).observe(track);
       else window.addEventListener("resize", update);
       updates.push(update);
@@ -208,6 +333,13 @@
     selectTab(tabs[0]);
     selectFromHash();
     window.addEventListener("hashchange", selectFromHash);
+  }
+
+  var archiveList = document.getElementById("archive-list");
+  if (archiveList) {
+    archiveList.innerHTML = videos.filter(function (v) {
+      return v.type === "episode" && v.status === "published" && (v.page || v.youtube);
+    }).map(archiveHtml).join("");
   }
 
   /* Related strip on episode pages */

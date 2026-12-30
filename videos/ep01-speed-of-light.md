@@ -4,7 +4,7 @@
 
 Markdown version of https://beyond-light.space/videos/ep01-speed-of-light.html · [llms.txt](https://beyond-light.space/llms.txt) · [Sitemap](https://beyond-light.space/sitemap.xml)
 
-[All episodes](https://beyond-light.space/index.html#episodes)
+[All episodes](https://beyond-light.space/episodes/)
 
 8:48 [Watch on YouTube](https://www.youtube.com/watch?v=v0NwgYcitkQ)
 
@@ -161,7 +161,7 @@ Next on Beyond Light
 
 ## More journeys
 
-[All episodes](https://beyond-light.space/index.html#episodes)
+[All episodes](https://beyond-light.space/episodes/)
 
 Join the journey
 

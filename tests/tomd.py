@@ -12,6 +12,7 @@ PAGES = {
     "imprint.html": "imprint.md",
     "privacy.html": "privacy.md",
     "terms.html": "terms.md",
+    "episodes/index.html": "episodes/index.md",
 }
 SKIP_CLASSES = {"sr-only", "scroll-hint", "stars", "play", "play-lg", "tabs", "nav-toggle"}
 BLOCK = {"p", "div", "section", "article", "aside", "header", "footer", "main", "figure", "figcaption",
@@ -23,7 +24,7 @@ def norm(t):
 class Conv:
     def __init__(self, page):
         self.page = page
-        self.page_url = urljoin(BASE, page if page != "index.html" else "")
+        self.page_url = urljoin(BASE, page[:-len("index.html")] if page.endswith("index.html") else page)
 
     def url(self, href):
         if not href or href.startswith(("http://", "https://", "mailto:")):
@@ -66,6 +67,9 @@ class Conv:
         s = re.sub(r"\s+([,.;:!?])", r"\1", s)
         return s
 
+    def blocks_image(self, img):
+        return f"![{img.get('alt', '')}]({self.url(img.get('src'))})"
+
     def blocks(self, node, out, list_depth=0):
         for c in node.children:
             if isinstance(c, Comment) or not isinstance(c, Tag):
@@ -94,6 +98,16 @@ class Conv:
                     elif t:
                         inner = [t]
                 if inner: out.append("\n".join("> " + l for l in "\n\n".join(inner).split("\n")))
+            elif c.name == "ol" and "archive-list" in cls:
+                for li in c.find_all("li", recursive=False):
+                    media = li.find("a", class_="archive-media")
+                    body = li.find(class_="archive-body")
+                    if media:
+                        img = media.find("img")
+                        if img:
+                            out.append(self.blocks_image(img))
+                    if body:
+                        self.blocks(body, out)
             elif c.name in ("ul", "ol"):
                 items = []
                 n = 0

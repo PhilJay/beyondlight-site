@@ -4,7 +4,7 @@
 
 Markdown version of https://beyond-light.space/videos/ep02-time-dilation.html · [llms.txt](https://beyond-light.space/llms.txt) · [Sitemap](https://beyond-light.space/sitemap.xml)
 
-[All episodes](https://beyond-light.space/index.html#episodes)
+[All episodes](https://beyond-light.space/episodes/)
 
 14:56 [Watch on YouTube](https://www.youtube.com/watch?v=I6D-dQ3_jZs)
 
@@ -160,7 +160,7 @@ Next on Beyond Light
 
 ## More journeys
 
-[All episodes](https://beyond-light.space/index.html#episodes)
+[All episodes](https://beyond-light.space/episodes/)
 
 Join the journey
 

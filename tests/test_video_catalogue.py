@@ -4,6 +4,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import json
 import unittest
 from pathlib import Path
 
@@ -51,6 +52,60 @@ class VideoCatalogueTest(unittest.TestCase):
         self.assertIn('aria-controls="panel-shorts"', shorts)
         panel = re.search(r'<div[^>]+id="panel-shorts"[^>]*>', self.html).group(0)
         self.assertIn(" hidden", panel)
+
+    def test_episode_archive(self):
+        from bs4 import BeautifulSoup
+        soup = BeautifulSoup((ROOT / "episodes/index.html").read_text(encoding="utf-8"), "html.parser")
+        items = soup.select("#archive-list > .archive-item")
+        ids = [item["data-video"] for item in items]
+        home = BeautifulSoup(self.html, "html.parser")
+        home_links = [a["href"] for a in home.select("#episodes-track a.card")]
+        self.assertTrue(items)
+        links = []
+        for item in items:
+            self.assertIsNotNone(item.select_one(".archive-media img"))
+            self.assertTrue(item.select_one(".ep").get_text(strip=True))
+            self.assertIn("Duration:", item.select_one(".meta-row").get_text())
+            title = item.select_one("h2")
+            self.assertIsNotNone(title)
+            links.append(title.a["href"].removeprefix("../"))
+            buttons = [a["href"] for a in item.select(".archive-actions a")]
+            self.assertTrue(any(h.startswith("https://www.youtube.com/watch?v=") for h in buttons))
+            self.assertTrue(title.a["href"] in buttons)
+        self.assertEqual(links, [h for h in home_links if h.startswith("videos/")])
+        data = json.loads(soup.find("script", type="application/ld+json").string)
+        self.assertEqual(data["@type"], "CollectionPage")
+        self.assertEqual(data["mainEntity"]["numberOfItems"], len(items))
+        self.assertEqual([e["name"] for e in data["mainEntity"]["itemListElement"]],
+                         [item.h2.get_text() for item in items])
+
+        view = home.select_one("#panel-episodes a.view-all")
+        self.assertEqual(view["href"], "episodes/")
+        from urllib.parse import urljoin
+        base = "https://beyond-light.space/"
+        for page in list(ROOT.glob("*.html")) + list((ROOT / "videos").glob("*.html")) + [ROOT / "episodes/index.html"]:
+            rel = page.relative_to(ROOT).as_posix()
+            doc = BeautifulSoup(page.read_text(encoding="utf-8"), "html.parser")
+            for selector in ('header nav[aria-label="Primary"] a', "footer a"):
+                urls = [urljoin(base + rel, a["href"]) for a in doc.select(selector)]
+                self.assertIn(base + "episodes/", urls, (rel, selector))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            for rel in ("index.html", "episodes/index.html", "js/main.js", "data/videos.js"):
+                dest = Path(tmp) / rel
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(ROOT / rel, dest)
+            subprocess.run(["node", str(ROOT / "tests/sync_videos.js"), tmp],
+                           check=True, capture_output=True, text=True)
+            self.assertEqual((Path(tmp) / "episodes/index.html").read_text(encoding="utf-8"),
+                             (ROOT / "episodes/index.html").read_text(encoding="utf-8"))
+
+    def test_carousel_scrollbars_hidden(self):
+        self.assertRegex(self.html, r"\.video-track\{[^}]*scrollbar-width:none")
+        self.assertIn(".video-track::-webkit-scrollbar{display:none", self.html)
+        home_tracks = re.findall(r'<div class="video-track [^>]*>', self.html)
+        self.assertEqual(len(home_tracks), 2)
+        self.assertTrue(all('tabindex="0"' in t for t in home_tracks))
 
     def test_episode_cards_are_equal(self):
         cards = re.findall(r'<a class="([^"]+)" data-type="episode"', self.html)
