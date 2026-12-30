@@ -16,7 +16,7 @@ Episode 02 Duration: 14:56
 
 A second here is a second anywhere. Or is it? Carry one clock toward the speed of light and down into deeper and deeper gravity, and watch it fall behind the clock left far away.
 
-[View episode page](https://beyond-light.space/videos/ep02-time-dilation.html) [Watch on YouTube](https://www.youtube.com/watch?v=I6D-dQ3_jZs)
+[Watch on YouTube](https://www.youtube.com/watch?v=I6D-dQ3_jZs)
 
 ![The Speed of Light Is Painfully Slow: thumbnail](https://beyond-light.space/assets/ep01-thumbnail.jpg)
 
@@ -26,7 +26,7 @@ Episode 01 Duration: 8:48
 
 Light crosses the room before you can blink, yet at true scale, watch it leave the Sun and it barely seems to move. A journey from Earth to the edge of what light can ever reach.
 
-[View episode page](https://beyond-light.space/videos/ep01-speed-of-light.html) [Watch on YouTube](https://www.youtube.com/watch?v=v0NwgYcitkQ)
+[Watch on YouTube](https://www.youtube.com/watch?v=v0NwgYcitkQ)
 
 ---
 

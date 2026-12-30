@@ -784,3 +784,14 @@ table.scale tr:last-child td{border-bottom:0}
 .chapters a:hover{background:rgba(255,255,255,.06);color:#fff}
 .chapters a[aria-current="true"]{background:rgba(245,185,91,.14);color:#fff;box-shadow:inset 3px 0 0 var(--gold)}
 .chapters a:focus-visible{outline:2px solid var(--gold-2);outline-offset:-2px}
+
+/* Whole episode archive cards link through their titles */
+.archive-item{position:relative;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.archive-item:hover{border-color:rgba(245,185,91,.65);box-shadow:0 12px 36px rgba(0,0,0,.28)}
+.archive-body h2 a{position:static}
+.archive-body h2 a::after{content:"";position:absolute;inset:0;z-index:3;border-radius:var(--r)}
+.archive-item:hover .archive-body h2 a{color:var(--gold-2)}
+.archive-body h2 a:focus-visible{outline:none}
+.archive-body h2 a:focus-visible::after{outline:3px solid var(--gold-2);outline-offset:-4px}
+.archive-actions{position:relative;z-index:4}
+@media(prefers-reduced-motion:reduce){.archive-item{transition:none}}

@@ -71,13 +71,26 @@ class VideoCatalogueTest(unittest.TestCase):
             links.append(title.a["href"].removeprefix("../"))
             buttons = [a["href"] for a in item.select(".archive-actions a")]
             self.assertTrue(any(h.startswith("https://www.youtube.com/watch?v=") for h in buttons))
-            self.assertTrue(title.a["href"] in buttons)
+            self.assertEqual(len(buttons), 1)
+            self.assertTrue(buttons[0].startswith("https://www.youtube.com/watch?v="))
+            self.assertNotIn("View episode page", item.get_text())
+            self.assertIsNone(item.select_one(".archive-media a"))
+            self.assertEqual(item.select("a"), [title.a, item.select_one(".archive-actions a")])
         self.assertEqual(links, [h for h in home_links if h.startswith("videos/")])
         data = json.loads(soup.find("script", type="application/ld+json").string)
         self.assertEqual(data["@type"], "CollectionPage")
         self.assertEqual(data["mainEntity"]["numberOfItems"], len(items))
         self.assertEqual([e["name"] for e in data["mainEntity"]["itemListElement"]],
                          [item.h2.get_text() for item in items])
+
+        for css in ((ROOT / "css/style.css").read_text(encoding="utf-8"), str(soup.style)):
+            self.assertRegex(css, r"\.archive-body h2 a::after\{[^}]*position:absolute;inset:0")
+            self.assertRegex(css, r"\.archive-body h2 a:focus-visible::after\{[^}]*outline:")
+            self.assertIn(".archive-actions{position:relative;z-index:4}", css)
+        md = (ROOT / "episodes/index.md").read_text(encoding="utf-8")
+        self.assertNotIn("View episode page", md)
+        for item in items:
+            self.assertIn(item.select_one(".archive-media img")["alt"], md)
 
         view = home.select_one("#panel-episodes a.view-all")
         self.assertEqual(view["href"], "episodes/")

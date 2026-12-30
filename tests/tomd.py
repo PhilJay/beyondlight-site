@@ -100,7 +100,7 @@ class Conv:
                 if inner: out.append("\n".join("> " + l for l in "\n\n".join(inner).split("\n")))
             elif c.name == "ol" and "archive-list" in cls:
                 for li in c.find_all("li", recursive=False):
-                    media = li.find("a", class_="archive-media")
+                    media = li.find(class_="archive-media")
                     body = li.find(class_="archive-body")
                     if media:
                         img = media.find("img")

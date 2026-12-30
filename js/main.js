@@ -123,12 +123,9 @@
         ' alt="' + esc(v.title) + ': thumbnail" width="1280" height="720" ' +
         (i === 0 ? 'fetchpriority="high"' : 'loading="lazy"') + ' decoding="async">';
     }
-    var media = image ? '<a class="archive-media" href="' + esc(page) + '" tabindex="-1" aria-hidden="true"' +
-      (external ? extAttrs : "") + ">" + image +
-      (v.duration ? '<span class="dur">' + esc(v.duration) + "</span>" : "") + "</a>" :
-      '<div class="archive-media"></div>';
+    var media = '<div class="archive-media" aria-hidden="true">' + image +
+      (image && v.duration ? '<span class="dur">' + esc(v.duration) + "</span>" : "") + "</div>";
     var links = "";
-    if (v.page) links += '<a class="btn btn-gold btn-sm" href="' + esc(page) + '">View episode page</a>';
     if (v.youtube) links += '<a class="btn ' + (v.page ? "btn-ghost" : "btn-gold") + ' btn-sm" href="' + esc(v.youtube) + '"' + extAttrs + '>Watch on YouTube<span class="sr-only">: ' + esc(v.title) + " (opens in a new tab)</span></a>";
     return '<li class="archive-item" data-video="' + esc(v.id) + '">' + media +
       '<div class="archive-body"><div class="meta-row">' +
@@ -136,7 +133,7 @@
       (v.duration ? '<span class="dot"></span><span>Duration: ' + esc(v.duration) + "</span>" : "") +
       '</div><h2><a href="' + esc(page) + '"' + (external ? extAttrs : "") + ">" + esc(v.title) + "</a></h2>" +
       (v.summary ? "<p>" + esc(v.summary) + "</p>" : "") +
-      '<div class="archive-actions">' + links + "</div></div></li>";
+      (links ? '<div class="archive-actions">' + links + "</div>" : "") + "</div></li>";
   }
 
   /* Video poster: pick a size that matches the rendered video (poster has no srcset) */
