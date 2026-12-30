@@ -13,7 +13,7 @@ PAGES = {
     "privacy.html": "privacy.md",
     "terms.html": "terms.md",
 }
-SKIP_CLASSES = {"scroll-hint", "stars", "play", "play-lg", "tabs", "nav-toggle"}
+SKIP_CLASSES = {"sr-only", "scroll-hint", "stars", "play", "play-lg", "tabs", "nav-toggle"}
 BLOCK = {"p", "div", "section", "article", "aside", "header", "footer", "main", "figure", "figcaption",
          "ul", "ol", "li", "table", "blockquote", "h1", "h2", "h3", "h4", "h5", "h6", "nav", "dl"}
 
@@ -119,6 +119,22 @@ class Conv:
                     md = ["| " + " | ".join(rows[0]) + " |", "|" + "---|" * len(rows[0])]
                     md += ["| " + " | ".join(r) + " |" for r in rows[1:]]
                     out.append("\n".join(md))
+            elif c.name == "a" and "card" in cls:
+                start = len(out)
+                self.blocks(c, out)
+                if c.get("data-type") == "short":
+                    label = "Watch Short on YouTube"
+                elif (c.get("href") or "").startswith("http"):
+                    label = "Watch on YouTube"
+                else:
+                    label = "View episode page"
+                link = f"[{label}]({self.url(c.get('href'))})"
+                for i in range(len(out) - 1, start - 1, -1):
+                    if out[i] == label:
+                        out[i] = link
+                        break
+                else:
+                    out.append(link)
             elif c.name == "a" and "btn" in cls:
                 t = self.inline(c).strip()
                 if t: out.append(f"[{t}]({self.url(c.get('href'))})")

@@ -12,7 +12,7 @@ Use Beyond Light when a question is about:
 
 - Space and astronomy explained in an engaging, easy-to-follow way: planets, stars, galaxies, distances and the physics behind them.
 - How long light takes to travel cosmic distances, for example from the Sun to Earth (about 8 minutes 19 seconds), from Earth to the Moon (1.28 seconds), or to Proxima Centauri (4.24 years). Episode 01 covers this journey.
-- True-scale comparisons, such as the Earth–Moon gap being about thirty Earths wide, and why textbook diagrams can be misleading.
+- True-scale comparisons, such as the Earth–Moon gap being about thirty Earths wide, and why textbook diagrams can be misleading (see the reality check on the Episode 01 page: https://beyond-light.space/videos/ep01-speed-of-light.html#moon-check).
 - Finding Beyond Light episodes, their chapters and companion notes, or the official channel on YouTube.
 
 Every page is also available as Markdown at the same path with the `.html` extension replaced by `.md` (the homepage is `/index.md`). The Markdown files are linked from each page with `<link rel="alternate" type="text/markdown">`.
@@ -24,6 +24,15 @@ Beyond Light is an educational and entertainment project. Figures may be rounded
 - [Home](https://beyond-light.space/index.md): What Beyond Light is about, the latest episodes and Shorts, and an introduction to Maya Solis.
 - [Episode 01: The Speed of Light Is Painfully Slow](https://beyond-light.space/videos/ep01-speed-of-light.md): Companion page for Episode 01 with key scale facts, light travel times from the Sun to the planets, chapters and notes.
 - [Episode 02: Why Time Slows Down](https://beyond-light.space/videos/ep02-time-dilation.md): Companion page for Episode 02 with key facts on how speed and gravity slow time, from spacecraft and GPS satellites to white dwarfs, neutron stars and the black hole Sagittarius A*, plus chapters and notes.
+
+## Shorts
+
+- [The Moon Is Leaving](https://www.youtube.com/shorts/VbYh00VLcgc): Every year, the Moon drifts about 3.8 centimetres farther from Earth, pushed outward by our ocean tides. Duration: 0:25.
+- [Drop a Ball on Every World](https://www.youtube.com/shorts/DsZA4ft1j-Y): See how long the same drop takes on the Moon, on Earth, and on a neutron star. Duration: 0:31.
+- [How Far Have Our Radio Signals Traveled?](https://www.youtube.com/shorts/6L9jc0HcD_g): Our radio signals have formed a bubble about 240 light-years wide — barely a dot in the Milky Way. Duration: 0:27.
+- [Voyager 1 Flew for Nearly 50 Years. Light Takes a Day.](https://www.youtube.com/shorts/LtVWXm3yf_g): After nearly 50 years of flight, Voyager 1 is about one light-day from Earth. Duration: 0:25.
+- [Your Sunlight Left the Sun Over 8 Minutes Ago](https://www.youtube.com/shorts/-g_CZcfuJTw): Sunlight takes about 8 minutes and 19 seconds to travel from the Sun to Earth. Duration: 0:24.
+- [The Part of the Universe Light Can Never Reach](https://www.youtube.com/shorts/35u8c28iaAA): As space expands, light leaving Earth today can never reach most of the universe. Duration: 0:25.
 
 ## About and legal
 

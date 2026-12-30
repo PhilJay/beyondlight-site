@@ -62,42 +62,51 @@
   function cardHtml(v, i, opts) {
     opts = opts || {};
     var href = v.page ? root + v.page : (v.youtube || "");
-    var linked = !!href && v.status !== "upcoming";
+    var linked = !!href && v.status !== "upcoming" && v.status !== "coming-soon";
+    var external = linked && !v.page;
     var tag = linked ? "a" : "article";
-    var cls = "card reveal" + (v.featured && !opts.compact ? " featured" : "") + (v.type === "short" ? " is-short" : "") + (v.thumb ? "" : " is-placeholder");
+    var short = v.type === "short";
+    var cls = "card" + (short ? " is-short" : "") + (v.thumb ? "" : " is-placeholder");
     var thumb;
     if (v.thumb) {
       var tbase = esc(root + v.thumb.replace(/\.(jpe?g|png|webp)$/i, ""));
-      var tset = [400, 480, 640, 720, 800, 960, 1200, 1280].map(function (w) { return tbase + "-" + w + ".webp " + w + "w"; }).join(", ");
-      var tsizes = v.featured ? "(max-width: 620px) calc(100vw - 42px), (max-width: 1080px) calc(100vw - 48px), 790px" : "(max-width: 620px) calc(100vw - 42px), (max-width: 1080px) calc(50vw - 37px), 383px";
-      if (related0) tsizes = "(max-width: 620px) calc(100vw - 42px), (max-width: 1080px) calc(50vw - 37px), 383px";
-      thumb = '<img src="' + esc(root + v.thumb) + '" srcset="' + tset + '" sizes="' + tsizes + '" alt="' + esc(v.title) + ' — thumbnail" loading="lazy" decoding="async" width="1280" height="720">';
+      var widths = v.thumbWidths || (/\.webp$/i.test(v.thumb) ? [] : [400, 480, 640, 720, 800, 960, 1200, 1280]);
+      var tset = widths.map(function (w) { return tbase + "-" + w + ".webp " + w + "w"; }).join(", ");
+      var tsizes = short ? "(max-width: 620px) 62vw, (max-width: 1080px) 30vw, 270px" : "(max-width: 620px) 86vw, (max-width: 1080px) 60vw, 588px";
+      if (opts.compact) tsizes = "(max-width: 620px) calc(100vw - 42px), (max-width: 1080px) calc(50vw - 37px), 383px";
+      thumb = '<img src="' + esc(root + v.thumb) + '"' + (tset ? ' srcset="' + tset + '" sizes="' + tsizes + '"' : "") +
+        ' alt="' + esc(v.title) + ': thumbnail" loading="lazy" decoding="async" width="' + (short ? 480 : 1280) + '" height="' + (short ? 853 : 720) + '">';
     } else {
       thumb = '<div class="ph">' + orbitSvg(i + 1) +
-        '<div class="ph-label"><span class="ph-icon"><img src="' + root + 'assets/logo/icon-64.webp" srcset="' + root + 'assets/logo/icon-40.webp 40w, ' + root + 'assets/logo/icon-64.webp 64w, ' + root + 'assets/logo/icon-72.webp 72w, ' + root + 'assets/logo/icon-104.webp 104w, ' + root + 'assets/logo/icon-128.webp 128w" sizes="34px" alt="" width="34" height="34" loading="lazy" decoding="async"></span>' +
-        '<span class="ph-text">' + esc(v.placeholder || "In production") + '</span></div></div>';
+        '<div class="ph-label"><span class="ph-text">' + esc(v.placeholder || "In production") + '</span></div></div>';
     }
     var meta = [];
     if (v.episode) meta.push('<span class="ep">' + esc(v.episode) + "</span>");
-    meta.push("<span>" + (v.type === "short" ? "Short" : "Full Episode") + "</span>");
-    if (v.series && v.type !== "short" && !v.episode) meta.push("<span>" + esc(v.series) + "</span>");
+    meta.push("<span>" + (short ? "Short" : "Full Episode") + "</span>");
 
-    return "<" + tag + ' class="' + cls + '" data-type="' + esc(v.type) + '"' + (linked ? ' href="' + esc(href) + '"' : "") + ">" +
+    return "<" + tag + ' class="' + cls + '" data-type="' + esc(v.type) + '"' + (linked ? ' href="' + esc(href) + '"' : "") +
+      (external ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" +
       '<div class="thumb">' + thumb + statusLabel(v) +
-      (v.type === "short" ? '<span class="badge short upcoming">Short</span>' : "") +
       (v.duration ? '<span class="dur">' + esc(v.duration) + "</span>" : "") +
       (linked ? '<span class="play">' + ICON_PLAY + "</span>" : "") +
       "</div>" +
       '<div class="card-body">' +
       '<div class="meta-row">' + meta.join('<span class="dot"></span>') + "</div>" +
       "<h3>" + esc(v.title) + "</h3>" +
-      (v.summary ? "<p>" + esc(v.summary) + "</p>" : "") +
-      (linked ? '<span class="card-link">View episode page ' + ICON_ARROW + "</span>" : "") +
+      (v.summary && !short ? "<p>" + esc(v.summary) + "</p>" : "") +
+      (linked ? '<span class="card-link">' + (external ? (short ? "Watch Short on YouTube" : "Watch on YouTube") : "View episode page") + ICON_ARROW +
+        (external ? '<span class="sr-only"> (opens in a new tab)</span>' : "") + "</span>" : "") +
       "</div></" + tag + ">";
   }
 
-  var videos = window.BL_VIDEOS || [];
-  var related0 = !!document.getElementById("related-grid");
+  var videos = (window.BL_VIDEOS || []).map(function (v, i) { return { v: v, i: i }; }).sort(function (a, b) {
+    var ap = a.v.status === "published" ? 1 : 0;
+    var bp = b.v.status === "published" ? 1 : 0;
+    if (ap !== bp) return bp - ap;
+    var ad = Date.parse(a.v.published || "") || 0;
+    var bd = Date.parse(b.v.published || "") || 0;
+    return (bd - ad) || (a.i - b.i);
+  }).map(function (item) { return item.v; });
 
   /* Video poster: pick a size that matches the rendered video (poster has no srcset) */
   document.querySelectorAll("video[data-poster-sm]").forEach(function (v) {
@@ -105,33 +114,107 @@
     v.poster = v.getAttribute(small ? "data-poster-sm" : "data-poster-lg");
   });
 
-  /* Home grid */
+  /* Home carousels */
   var grid = document.getElementById("video-grid");
   if (grid) {
-    grid.innerHTML = videos.map(function (v, i) { return cardHtml(v, i); }).join("");
-    var tabs = document.querySelectorAll(".tab[data-filter]");
-    tabs.forEach(function (tab) {
-      tab.addEventListener("click", function () {
-        var f = tab.getAttribute("data-filter");
-        tabs.forEach(function (t) { t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
-        grid.querySelectorAll(".card").forEach(function (c) {
-          var type = c.getAttribute("data-type");
-          c.hidden = !(f === "all" || (f === "episodes" && type === "episode") || (f === "shorts" && type === "short"));
-        });
+    var updates = [];
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    document.querySelectorAll("[data-video-group]").forEach(function (group) {
+      var type = group.getAttribute("data-video-group");
+      var track = group.querySelector(".video-track");
+      var list = videos.filter(function (v) { return v.type === type; });
+      track.innerHTML = list.map(function (v, i) { return cardHtml(v, i); }).join("");
+      var controls = group.querySelector(".carousel-controls");
+      var prev = group.querySelector("[data-carousel-prev]");
+      var next = group.querySelector("[data-carousel-next]");
+
+      function step() {
+        var first = track.querySelector(".card");
+        if (!first) return track.clientWidth;
+        return first.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0);
+      }
+      function move(direction) {
+        var width = step();
+        var visible = Math.max(1, Math.floor((track.clientWidth + 1) / width));
+        var count = type === "short" ? visible : 1;
+        var index = Math.round(track.scrollLeft / width);
+        track.scrollTo({ left: Math.max(0, (index + direction * count) * width), behavior: reduced.matches ? "auto" : "smooth" });
+      }
+      function update() {
+        var max = track.scrollWidth - track.clientWidth;
+        controls.hidden = max <= 2;
+        prev.setAttribute("aria-disabled", track.scrollLeft <= 2 ? "true" : "false");
+        next.setAttribute("aria-disabled", track.scrollLeft >= max - 2 ? "true" : "false");
+      }
+      prev.addEventListener("click", function () { if (prev.getAttribute("aria-disabled") !== "true") move(-1); });
+      next.addEventListener("click", function () { if (next.getAttribute("aria-disabled") !== "true") move(1); });
+      track.addEventListener("scroll", update, { passive: true });
+      track.addEventListener("keydown", function (e) {
+        if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          var width = step();
+          var index = Math.round(track.scrollLeft / width) + (e.key === "ArrowRight" ? 1 : -1);
+          track.scrollTo({ left: Math.max(0, index * width), behavior: reduced.matches ? "auto" : "smooth" });
+        } else if (e.key === "Home" || e.key === "End") {
+          e.preventDefault();
+          track.scrollTo({ left: e.key === "Home" ? 0 : track.scrollWidth, behavior: reduced.matches ? "auto" : "smooth" });
+        }
+      });
+      if ("ResizeObserver" in window) new ResizeObserver(update).observe(track);
+      else window.addEventListener("resize", update);
+      updates.push(update);
+      update();
+    });
+
+    var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab[data-filter]"));
+    function selectTab(tab) {
+      var f = tab.getAttribute("data-filter");
+      tabs.forEach(function (t) {
+        t.setAttribute("aria-selected", t === tab ? "true" : "false");
+        t.setAttribute("tabindex", t === tab ? "0" : "-1");
+      });
+      grid.querySelectorAll("[data-video-group]").forEach(function (group) {
+        var type = group.getAttribute("data-video-group");
+        var empty = !group.querySelector(".card");
+        group.hidden = empty || !(f === "all" || (f === "episodes" && type === "episode") || (f === "shorts" && type === "short"));
+      });
+      grid.setAttribute("aria-labelledby", tab.id);
+      updates.forEach(function (u) { u(); });
+    }
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () { selectTab(tab); });
+      tab.addEventListener("keydown", function (e) {
+        var n = i;
+        if (e.key === "ArrowRight") n = (i + 1) % tabs.length;
+        else if (e.key === "ArrowLeft") n = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === "Home") n = 0;
+        else if (e.key === "End") n = tabs.length - 1;
+        else return;
+        e.preventDefault();
+        selectTab(tabs[n]);
+        tabs[n].focus();
       });
     });
     /* Deep link #shorts selects the Shorts tab */
-    if (location.hash === "#shorts") {
-      var st = document.querySelector('.tab[data-filter="shorts"]');
-      if (st) st.click();
+    function selectFromHash() {
+      var target = location.hash === "#shorts" ? "shorts" : null;
+      if (target) {
+        var st = document.querySelector('.tab[data-filter="shorts"]');
+        if (st) st.click();
+      }
     }
+    selectTab(tabs[0]);
+    selectFromHash();
+    window.addEventListener("hashchange", selectFromHash);
   }
 
   /* Related strip on episode pages */
   var related = document.getElementById("related-grid");
   if (related) {
     var current = document.body.getAttribute("data-video-id");
-    var list = videos.filter(function (v) { return v.id !== current; }).slice(0, 3);
+    var others = videos.filter(function (v) { return v.id !== current && v.status === "published"; });
+    var list = others.filter(function (v) { return v.type === "episode"; }).slice(0, 3);
     related.innerHTML = list.map(function (v, i) { return cardHtml(v, i, { compact: true }); }).join("");
   }
 

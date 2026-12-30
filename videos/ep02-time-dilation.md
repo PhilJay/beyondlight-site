@@ -12,7 +12,7 @@ Episode 02 · Real-Scale Series
 
 # Why Time Slows Down
 
-Every clock seems to promise that a second here is a second anywhere. Maya Solis carries one clock along and leaves another far away, and watches them drift apart: on a spacecraft near the speed of light, on the GPS satellites above Earth, on white dwarfs and neutron stars, and at the edge of the black hole at the center of our Milky Way.
+Maya Solis compares a traveling clock with one left far away, on a near-light-speed spacecraft, GPS satellites, white dwarfs, neutron stars and at the edge of the Milky Way's central black hole.
 
 Episode 02 Full Episode 14:56 16:9 Real-Scale Series
 
@@ -22,81 +22,81 @@ Key facts
 
 ## How much slower time can run
 
-Speed and gravity both slow clocks down. These are the comparisons behind the episode, each one between a clock on the journey and a clock far away.
+Speed and gravity both slow clocks down. Each comparison pits a clock on the journey against one far away.
 
 At 99% of light speed
 
 7× slower
 
-At ninety-nine percent of the speed of light, a clock on the ship runs about seven times slower. An hour far away becomes a little more than eight minutes on board.
+A clock on the ship runs about seven times slower: an hour far away is a little more than eight minutes on board.
 
 At 50% of light speed
 
 52 min
 
-At half the speed of light, for every hour that passes far away, about fifty-two minutes pass on the ship.
+For every hour far away, about fifty-two minutes pass on the ship.
 
 Proxima Centauri, round trip
 
 10.5 h vs 8.5 yr
 
-At this speed, a traveler who flies to the nearest star beyond the Sun and back experiences about ten and a half hours, while eight and a half years pass on Earth.
+A round trip to the nearest star beyond the Sun takes the traveler about ten and a half hours, while eight and a half years pass on Earth.
 
 GPS satellites
 
 +38 µs / day
 
-Their speed slows their clocks by about 7 millionths of a second a day, weaker gravity speeds them up by about 45, so they gain about 38 millionths of a second every day. Without the correction, GPS distances would be off by more than 11 km after a single day.
+Speed slows their clocks by about 7 millionths of a second daily, while weaker gravity speeds them up by about 45, for a net gain of 38. Without correction, GPS distances would be off by more than 11 km after one day.
 
 Surface of the Sun
 
 ≈ 1 min / year
 
-Compared with a clock far out in empty space, a clock on Earth loses only about two hundredths of a second a year. At the surface of the Sun, it would fall behind by about a minute every year.
+Compared with a clock in empty space, a clock on Earth loses about two hundredths of a second a year. At the Sun's surface, it would lose about a minute.
 
 White dwarf
 
 ≈ 1 h / year
 
-A typical white dwarf squeezes more than half a solar mass into a ball only slightly larger than Earth. On it, a clock would lose about an hour every year.
+A typical white dwarf packs more than half the Sun's mass into a ball slightly larger than Earth, where a clock would lose about an hour a year.
 
 Neutron star
 
 ≈ 20% slower
 
-About one and a half solar masses packed into a ball about 24 km across, the size of a city. On its surface, time runs about twenty percent slower than far away.
+About one and a half solar masses packed into a city-sized ball about 24 km across. On its surface, time runs about twenty percent slower than far away.
 
 Sagittarius A* · event horizon
 
 ≈ 13 million km
 
-The black hole at the center of the Milky Way holds about four million solar masses. Its edge, the event horizon, lies about thirteen million kilometers from the center.
+This black hole holds about four million solar masses. Its edge, the event horizon, lies about thirteen million kilometers from its center.
 
 Companion notes
 
 ## Why time does not tick the same everywhere
 
-Every clock you have ever trusted makes the same quiet promise: a second here is a second anywhere. Episode 02 follows that promise until it breaks. **Move fast enough, and time slows down. Fall deep enough into gravity, and time slows down too.**
+Clocks seem to promise that a second here is a second anywhere. Episode 02 shows where that promise breaks. **Move fast enough, and time slows down. Fall deep enough into gravity, and time slows down too.**
 
-To make the difference visible, the episode carries one clock along on the journey and leaves another far away, then watches the two drift apart.
+The episode makes this visible by comparing a traveling clock with another left far away.
 
 ### First, speed
 
-Light always moves at the same speed, however fast you are traveling. For that to stay true, a moving clock has to tick more slowly. At half the speed of light, an hour far away becomes about fifty-two minutes on the ship. At ninety percent, it becomes about twenty-six minutes, and at ninety-nine percent, time on the ship runs about seven times slower.
+Light always moves at the same speed, however fast you travel, so a moving clock must tick more slowly. An hour far away becomes about fifty-two minutes on a ship at half light speed and twenty-six minutes at ninety percent. At ninety-nine percent, time on board runs about seven times slower.
 
-Point the ship at Proxima Centauri, more than four light-years away, and at this speed the trip takes the passenger about five hours, while more than four years go by on Earth. If the traveler turns around and comes home, about ten and a half hours have passed on board, and eight and a half years on Earth. Less time really did pass for them.
+At this speed, the trip to Proxima Centauri, more than four light-years away, takes the passenger about five hours while more than four years pass on Earth. By the time the traveler returns, about ten and a half hours have passed on board and eight and a half years on Earth.
 
-**Reality check.** In the speed scenes, a whole hour passes in a few seconds so you can watch the gap between the clocks grow. The difference between the two clocks is real, but the pace you see is sped up. The Proxima Centauri trip assumes constant speed and ignores acceleration and turnaround.
+**Reality check.** Speed scenes compress an hour into a few seconds. The difference between the clocks is real, but the pace is sped up. The Proxima Centauri trip assumes constant speed and ignores acceleration and turnaround.
 
 ### Your phone already corrects for it
 
-GPS satellites circle Earth at about fourteen thousand kilometers per hour. Compared with clocks on the ground, that speed slows their clocks by about seven millionths of a second each day. But up there, Earth's gravity is weaker, which speeds their clocks up by about forty-five millionths of a second each day. Gravity wins, and the satellite clocks gain about thirty-eight millionths of a second every day. Without that correction, the distances GPS measures would be off by more than eleven kilometers after a single day.
+GPS satellites orbit Earth at about fourteen thousand kilometers per hour. Their speed slows their clocks by about seven millionths of a second daily, while weaker gravity speeds them up by about forty-five. The clocks gain about thirty-eight millionths of a second each day; without correction, GPS distances would be off by more than eleven kilometers in a day.
 
 ### Then, gravity
 
-To feel gravity's effect, the journey turns inward, into stronger and stronger gravity. On Earth, compared with a clock far out in empty space, time runs only about two hundredths of a second slower in a year. At the surface of the Sun, a clock would fall behind by about a minute every year.
+The journey then moves into stronger gravity. Compared with a clock far out in empty space, an Earth clock loses about two hundredths of a second a year; a clock at the Sun's surface would lose about a minute.
 
-A typical white dwarf is the glowing core left when a star like our Sun runs out of fuel, only slightly larger than Earth, yet it squeezes more than half a solar mass into that little ball. There, a clock would lose about an hour every year. A typical neutron star packs about one and a half solar masses into a ball about twenty-four kilometers across, the size of a city. On its surface, time runs about twenty percent slower than far away, and gravity bends light so strongly that part of its far side can be seen.
+A typical white dwarf, the glowing core of a star like our Sun, is only slightly larger than Earth but contains more than half a solar mass. There, a clock would lose about an hour a year. A typical neutron star packs about one and a half solar masses into a city-sized ball about twenty-four kilometers across. Its surface time runs about twenty percent slower, and gravity bends light so strongly that part of its far side can be seen.
 
 | Clock compared with one far away | What slows it | How much it falls behind |
 |---|---|---|
@@ -108,19 +108,19 @@ A typical white dwarf is the glowing core left when a star like our Sun runs out
 | White dwarf | Gravity | ≈ 1 h per year |
 | Neutron star | Gravity | ≈ 20% slower |
 
-**Reality check.** In the gravity views, whole years of clock drift pass in a few seconds, so you can see the difference. The clocks are not really racing. Only our view of them is sped up.
+**Reality check.** Gravity views compress years of clock drift into a few seconds. Our view is sped up; the clocks themselves are not racing.
 
 ### The deepest gravity we know
 
-At the center of the Milky Way, about twenty-six thousand light-years from the Sun, stars race around a point where nothing can be seen. Their paths show that the invisible object holds about four million solar masses, squeezed into less space than our Solar System. It is a black hole, Sagittarius A*. A black hole is not an empty hole: it is a huge amount of mass packed so tightly that nothing can get back out, not even light.
+About twenty-six thousand light-years from the Sun, stars at the center of the Milky Way orbit an invisible object holding about four million solar masses in less space than our Solar System: the black hole Sagittarius A*. Its mass is packed so tightly that nothing, not even light, can escape.
 
-Close to it, both ways of slowing time arrive together. Anything orbiting this close moves at a large fraction of light speed, deep inside the black hole's gravity, and for every hour far away, only about forty-two minutes pass there. The last safe orbit lies about thirty-eight million kilometers from the center. At nineteen million kilometers, light itself can travel in a circle. And at about thirteen million kilometers comes the edge, the event horizon.
+Close to it, speed and gravity both slow time. Matter orbiting there moves at a large fraction of light speed, deep in the black hole's gravity, so an hour far away is about forty-two minutes there. The last safe orbit is about thirty-eight million kilometers from the center; at nineteen million, light can travel in a circle; at about thirteen million lies the event horizon.
 
 ### Two views of the edge
 
-What happens at the event horizon depends on where you are watching from. If you fall in, your own clock keeps ticking normally, and for a supermassive black hole like this one you cross without noticing a wall. But once inside, nothing can carry you back out, not even light.
+What happens at the event horizon depends on your viewpoint. Falling in, your clock keeps ticking normally, and you would cross this supermassive black hole's horizon without noticing a wall. Once inside, nothing, not even light, can carry you back out.
 
-Seen from far away, the story looks completely different. The light climbing away from you is stretched and weakened, a redshift. You appear to slow down, freeze at the edge, and fade from gold to red, and then into darkness. From far away, no one ever sees you cross. Both views are true. They are simply measured by different clocks.
+Seen from far away, light from you is stretched and weakened through redshift. You appear to slow down, freeze at the edge and fade from gold to red into darkness. No distant observer ever sees you cross. Both views are true; they are measured by different clocks.
 
 > “Time is not one river, flowing at the same pace for everyone.”
 > 
@@ -128,7 +128,7 @@ Seen from far away, the story looks completely different. The light climbing awa
 
 ### Redshift across the universe
 
-Light stretched toward red reaches us from all across the universe, but there the cause is a different one: space itself is expanding. The farther away a galaxy is, the longer its light has traveled, and the more it is stretched. By spreading that light into its colors and looking for the dark lines every element leaves, like a fingerprint, astronomers can tell how far away a galaxy is.
+Light from across the universe is also stretched toward red because space itself is expanding. The farther away a galaxy is, the longer its light has traveled and the more it is stretched. Astronomers split this light into colors to find the dark lines that fingerprint each element, revealing the galaxy's distance.
 
 ### Chapters
 

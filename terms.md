@@ -12,7 +12,7 @@ Last updated: 27 December 2026
 
 ## The short version
 
-- Everything on Beyond Light — on this website and on YouTube — is provided strictly for education and entertainment, "as is".
+- Everything on Beyond Light, on this website and on YouTube, is provided strictly for education and entertainment, "as is".
 - Scientific figures, scales, timings and animations may be rounded, approximated or stylized for storytelling. Do not rely on them for academic, scientific, engineering, navigation or commercial purposes.
 - We make no warranties of any kind and accept no liability for any damages or losses, to the fullest extent permitted by law.
 
@@ -30,11 +30,11 @@ Maya Solis is a created, fictional host persona. Visuals, narration and video se
 
 ## No warranties
 
-This website and all associated content are provided "as is" and "as available", without any express or implied warranties of any kind — including, without limitation, any warranty of accuracy, completeness, fitness for a particular purpose, non-infringement or uninterrupted availability. We may change, pause or remove any page or content at any time without notice.
+This website and all associated content are provided "as is" and "as available", without any express or implied warranties of any kind, including, without limitation, any warranty of accuracy, completeness, fitness for a particular purpose, non-infringement or uninterrupted availability. We may change, pause or remove any page or content at any time without notice.
 
 ## Exclusion of liability
 
-To the maximum extent permitted by applicable law, we are not liable for any direct, indirect, incidental, special, consequential or punitive damages — including loss of data, loss of profit, business interruption or decisions made based on our content — arising out of or in connection with your access to or use of this website, our videos or any linked third-party site or platform.
+To the maximum extent permitted by applicable law, we are not liable for any direct, indirect, incidental, special, consequential or punitive damages, including loss of data, loss of profit, business interruption or decisions made based on our content, arising out of or in connection with your access to or use of this website, our videos or any linked third-party site or platform.
 
 Nothing in these terms limits or excludes liability that cannot legally be limited or excluded under mandatory Austrian or EU law. If any provision of these terms is found to be invalid or unenforceable, the remaining provisions remain in full force.
 

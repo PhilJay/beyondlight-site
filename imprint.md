@@ -22,7 +22,7 @@ Beyond Light is an independent educational and entertainment media project dedic
 
 ## Liability for content
 
-All content on this website and on the Beyond Light channel — including videos, texts, figures, distances, travel times, graphics and visualizations — is provided strictly for general information, education and entertainment, "as is", without any warranty of accuracy, completeness or timeliness. Numbers and visuals may be rounded, simplified or stylized for clarity. To the fullest extent permitted by law, we accept no liability for errors, omissions or any direct or indirect damages arising from the use of or reliance on any content provided here.
+All content on this website and on the Beyond Light channel, including videos, texts, figures, distances, travel times, graphics and visualizations, is provided strictly for general information, education and entertainment, "as is", without any warranty of accuracy, completeness or timeliness. Numbers and visuals may be rounded, simplified or stylized for clarity. To the fullest extent permitted by law, we accept no liability for errors, omissions or any direct or indirect damages arising from the use of or reliance on any content provided here.
 
 ## Liability for links
 
