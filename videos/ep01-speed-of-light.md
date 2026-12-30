@@ -135,19 +135,19 @@ Space itself is expanding. Beyond a certain distance, galaxies recede faster tha
 
 ### Chapters
 
-- 0:00 Light leaves the Sun
-- 0:27 Meet Maya Solis
-- 0:42 Light on Earth
-- 1:21 The Moon is farther than it looks
-- 2:11 From the Sun to Mars
-- 3:36 The outer Solar System
-- 4:49 Catching Voyager 1
-- 5:32 Proxima Centauri
-- 6:09 Our radio signals
-- 6:39 The Milky Way
-- 7:20 The Andromeda Galaxy
-- 7:43 A wall light can never cross
-- 8:16 Why light feels slow
+- [0:00 Light leaves the Sun](https://www.youtube.com/watch?v=v0NwgYcitkQ&t=0s)
+- [0:27 Meet Maya Solis](https://www.youtube.com/watch?v=v0NwgYcitkQ&t=27s)
+- [0:42 Light on Earth](https://www.youtube.com/watch?v=v0NwgYcitkQ&t=42s)
+- [1:21 The Moon is farther than it looks](https://www.youtube.com/watch?v=v0NwgYcitkQ&t=81s)
+- [2:11 From the Sun to Mars](https://www.youtube.com/watch?v=v0NwgYcitkQ&t=131s)
+- [3:36 The outer Solar System](https://www.youtube.com/watch?v=v0NwgYcitkQ&t=216s)
+- [4:49 Catching Voyager 1](https://www.youtube.com/watch?v=v0NwgYcitkQ&t=289s)
+- [5:32 Proxima Centauri](https://www.youtube.com/watch?v=v0NwgYcitkQ&t=332s)
+- [6:09 Our radio signals](https://www.youtube.com/watch?v=v0NwgYcitkQ&t=369s)
+- [6:39 The Milky Way](https://www.youtube.com/watch?v=v0NwgYcitkQ&t=399s)
+- [7:20 The Andromeda Galaxy](https://www.youtube.com/watch?v=v0NwgYcitkQ&t=440s)
+- [7:43 A wall light can never cross](https://www.youtube.com/watch?v=v0NwgYcitkQ&t=463s)
+- [8:16 Why light feels slow](https://www.youtube.com/watch?v=v0NwgYcitkQ&t=496s)
 
 ### Further reading & sources
 

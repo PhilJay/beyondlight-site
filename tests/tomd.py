@@ -115,7 +115,9 @@ class Conv:
                     n += 1
                     if "chapters" in (c.get("class") or []):
                         tm = li.find("time"); sp = li.find("span")
-                        items.append(f"- {tm.get_text(strip=True)} {sp.get_text(strip=True)}")
+                        label = f"{tm.get_text(strip=True)} {sp.get_text(strip=True)}"
+                        link = li.find("a")
+                        items.append(f"- [{label}]({self.url(link.get('href'))})" if link else f"- {label}")
                         continue
                     t = self.inline(li).strip()
                     small = li.find("small")

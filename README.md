@@ -20,5 +20,9 @@ Official static website for the **Beyond Light** space YouTube channel ([@Beyond
 3. To refresh the no-JavaScript homepage, the all-episodes page and its structured data, and the Markdown versions, run `node tests/sync_videos.js .` followed by `python3 tests/tomd.py .`. Add the new video link to `llms.txt`. If you create a new episode page, add it to `sitemap.xml` and copy the sharing metadata from an existing episode page, using a 1200 × 630 share image.
 4. Run `python3 -m unittest discover -s tests`.
 
+## Episode chapters
+
+On an episode page, add each timestamp to the chapters list by copying an existing chapter. The link's href is https://www.youtube.com/watch?v=<id>&t=<seconds>s, and its data-chapter-start attribute contains the same time in seconds. With JavaScript, selecting a chapter starts or seeks the embedded player; without JavaScript, it opens YouTube at that time.
+
 ## Custom Domain
 To attach a custom domain, add a `CNAME` file in the repo root with the domain name and point your DNS records to GitHub Pages.

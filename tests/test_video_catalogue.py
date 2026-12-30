@@ -81,6 +81,9 @@ class VideoCatalogueTest(unittest.TestCase):
 
         view = home.select_one("#panel-episodes a.view-all")
         self.assertEqual(view["href"], "episodes/")
+        self.assertEqual(view.find_previous_sibling().get("id"), "episodes-track-title")
+        self.assertIn("video-group-title", view.parent.get("class", []))
+        self.assertIsNone(view.find_parent(class_="video-group-actions"))
         from urllib.parse import urljoin
         base = "https://beyond-light.space/"
         for page in list(ROOT.glob("*.html")) + list((ROOT / "videos").glob("*.html")) + [ROOT / "episodes/index.html"]:
@@ -123,6 +126,32 @@ class VideoCatalogueTest(unittest.TestCase):
                            check=True, capture_output=True, text=True)
             self.assertEqual((Path(tmp) / "index.html").read_text(encoding="utf-8"),
                              self.html, "Run node tests/sync_videos.js .")
+
+
+    def test_episode_chapters_link_to_timestamps(self):
+        from bs4 import BeautifulSoup
+        for page, vid in [("videos/ep01-speed-of-light.html", "v0NwgYcitkQ"),
+                          ("videos/ep02-time-dilation.html", "I6D-dQ3_jZs")]:
+            soup = BeautifulSoup((ROOT / page).read_text(encoding="utf-8"), "html.parser")
+            self.assertEqual(soup.select_one("#showcase")["data-youtube-id"], vid)
+            self.assertFalse(soup.find_all("iframe"), page)
+            rows = soup.select("ol.chapters > li")
+            self.assertTrue(rows, page)
+            previous = -1
+            for row in rows:
+                link = row.find("a", recursive=False)
+                self.assertIsNotNone(link, (page, str(row)))
+                seconds = 0
+                for part in link.time.get_text(strip=True).split(":"):
+                    seconds = seconds * 60 + int(part)
+                self.assertGreater(seconds, previous)
+                previous = seconds
+                self.assertEqual(link["data-chapter-start"], str(seconds))
+                self.assertEqual(link["href"], f"https://www.youtube.com/watch?v={vid}&t={seconds}s")
+                self.assertNotEqual(link.get("tabindex"), "-1")
+                self.assertTrue(link.get_text(strip=True))
+            for script in soup.find_all("script", src=True):
+                self.assertNotIn("youtube", script["src"])
 
 
 if __name__ == "__main__":

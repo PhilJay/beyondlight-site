@@ -132,21 +132,21 @@ Light from across the universe is also stretched toward red because space itself
 
 ### Chapters
 
-- 0:00 This is a black hole
-- 0:38 Meet Maya Solis
-- 0:53 Time feels steady
-- 1:18 Speed slows time
-- 2:48 To Proxima Centauri and back
-- 3:25 Your phone corrects for it
-- 4:18 Gravity slows time
-- 4:48 A white dwarf
-- 6:21 A neutron star
-- 8:12 To the center of the Milky Way
-- 10:30 Speed and gravity together
-- 10:51 How close could you get?
-- 12:03 Crossing the event horizon
-- 13:05 Redshift: how we measure the universe
-- 14:03 Time is not one river
+- [0:00 This is a black hole](https://www.youtube.com/watch?v=I6D-dQ3_jZs&t=0s)
+- [0:38 Meet Maya Solis](https://www.youtube.com/watch?v=I6D-dQ3_jZs&t=38s)
+- [0:53 Time feels steady](https://www.youtube.com/watch?v=I6D-dQ3_jZs&t=53s)
+- [1:18 Speed slows time](https://www.youtube.com/watch?v=I6D-dQ3_jZs&t=78s)
+- [2:48 To Proxima Centauri and back](https://www.youtube.com/watch?v=I6D-dQ3_jZs&t=168s)
+- [3:25 Your phone corrects for it](https://www.youtube.com/watch?v=I6D-dQ3_jZs&t=205s)
+- [4:18 Gravity slows time](https://www.youtube.com/watch?v=I6D-dQ3_jZs&t=258s)
+- [4:48 A white dwarf](https://www.youtube.com/watch?v=I6D-dQ3_jZs&t=288s)
+- [6:21 A neutron star](https://www.youtube.com/watch?v=I6D-dQ3_jZs&t=381s)
+- [8:12 To the center of the Milky Way](https://www.youtube.com/watch?v=I6D-dQ3_jZs&t=492s)
+- [10:30 Speed and gravity together](https://www.youtube.com/watch?v=I6D-dQ3_jZs&t=630s)
+- [10:51 How close could you get?](https://www.youtube.com/watch?v=I6D-dQ3_jZs&t=651s)
+- [12:03 Crossing the event horizon](https://www.youtube.com/watch?v=I6D-dQ3_jZs&t=723s)
+- [13:05 Redshift: how we measure the universe](https://www.youtube.com/watch?v=I6D-dQ3_jZs&t=785s)
+- [14:03 Time is not one river](https://www.youtube.com/watch?v=I6D-dQ3_jZs&t=843s)
 
 ### Further reading & sources
 

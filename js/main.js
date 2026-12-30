@@ -337,9 +337,18 @@
 
   var archiveList = document.getElementById("archive-list");
   if (archiveList) {
-    archiveList.innerHTML = videos.filter(function (v) {
+    var archiveContent = videos.filter(function (v) {
       return v.type === "episode" && v.status === "published" && (v.page || v.youtube);
     }).map(archiveHtml).join("");
+    var archiveTemplate = document.createElement("template");
+    archiveTemplate.innerHTML = archiveContent;
+    // Keep the prerendered list when it already matches, preserving loaded images.
+    var generated = Array.from(archiveTemplate.content.children);
+    var existing = Array.from(archiveList.children);
+    var unchanged = generated.length === existing.length && generated.every(function (item, i) {
+      return item.outerHTML === existing[i].outerHTML;
+    });
+    if (!unchanged) archiveList.innerHTML = archiveContent;
   }
 
   /* Related strip on episode pages */
@@ -356,21 +365,132 @@
   var showcase = document.getElementById("showcase");
   if (showcase) {
     var playBtn = showcase.querySelector(".play-lg");
-    var start = function () {
+    var chapterLinks = Array.prototype.slice.call(document.querySelectorAll(".chapters a[data-chapter-start]"));
+    var ytOrigin = "https://www.youtube-nocookie.com";
+    var player = null;
+    var playerReady = false;
+    var pendingSeek = null;
+    var handshake = null;
+    var handshakeStarted = 0;
+    var ignoreTimeUntil = 0;
+
+    var highlightChapter = function (seconds) {
+      var active = -1;
+      chapterLinks.forEach(function (link, i) {
+        if (Number(link.getAttribute("data-chapter-start")) <= seconds) active = i;
+      });
+      chapterLinks.forEach(function (link, i) {
+        if (i === active) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+    };
+    var postToPlayer = function (message) {
+      if (player && player.contentWindow) player.contentWindow.postMessage(JSON.stringify(message), ytOrigin);
+    };
+    var sendSeek = function (seconds) {
+      postToPlayer({ event: "command", func: "seekTo", args: [seconds, true], id: 1, channel: "widget" });
+      postToPlayer({ event: "command", func: "playVideo", args: [], id: 1, channel: "widget" });
+    };
+    var listenToPlayer = function () {
+      postToPlayer({ event: "listening", id: 1, channel: "widget" });
+    };
+    var flushSeek = function () {
+      if (pendingSeek !== null) {
+        var seconds = pendingSeek;
+        pendingSeek = null;
+        ignoreTimeUntil = Date.now() + 1200;
+        sendSeek(seconds);
+      }
+    };
+    var startHandshake = function () {
+      if (!chapterLinks.length) return;
+      clearInterval(handshake);
+      handshakeStarted = Date.now();
+      handshake = setInterval(function () {
+        if (playerReady) { clearInterval(handshake); flushSeek(); return; }
+        listenToPlayer();
+        // If the embedded player does not respond, reload it at the requested chapter.
+        if (Date.now() - handshakeStarted > 10000) {
+          clearInterval(handshake);
+          if (pendingSeek !== null) {
+            var fallback = pendingSeek;
+            pendingSeek = null;
+            player.src = ytOrigin + "/embed/" + encodeURIComponent(showcase.getAttribute("data-youtube-id")) +
+              "?start=" + fallback + "&autoplay=1&enablejsapi=1&rel=0";
+          }
+        }
+      }, 250);
+    };
+    var start = function (seconds) {
       var id = showcase.getAttribute("data-youtube-id");
       if (id) {
         var frame = document.createElement("iframe");
-        frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0";
+        frame.src = ytOrigin + "/embed/" + encodeURIComponent(id) +
+          (typeof seconds === "number" ? "?start=" + seconds + "&autoplay=1&enablejsapi=1&rel=0" :
+            "?autoplay=1" + (chapterLinks.length ? "&enablejsapi=1" : "") + "&rel=0");
         frame.title = showcase.getAttribute("data-title") || "Beyond Light video";
         frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
         frame.allowFullscreen = true;
+        player = frame;
+        frame.addEventListener("load", function () {
+          if (chapterLinks.length && !playerReady) listenToPlayer();
+        });
         showcase.innerHTML = "";
         showcase.appendChild(frame);
+        startHandshake();
       } else {
         window.open(YT, "_blank", "noopener");
       }
     };
-    if (playBtn) playBtn.addEventListener("click", start);
+    if (playBtn) playBtn.addEventListener("click", function () {
+      start();
+      if (chapterLinks.length) highlightChapter(0);
+    });
+
+    if (chapterLinks.length) {
+      window.addEventListener("message", function (e) {
+        if (!player || e.origin !== ytOrigin || e.source !== player.contentWindow) return;
+        var data = e.data;
+        if (typeof data === "string") {
+          try { data = JSON.parse(data); } catch (err) { return; }
+        }
+        if (!data || typeof data !== "object") return;
+        if (data.event === "onReady" || data.event === "initialDelivery" || data.event === "infoDelivery") {
+          playerReady = true;
+          clearInterval(handshake);
+          var hadPending = pendingSeek !== null;
+          flushSeek();
+          if (!hadPending && data.info && typeof data.info.currentTime === "number" && Date.now() >= ignoreTimeUntil) {
+            highlightChapter(data.info.currentTime);
+          }
+        }
+      });
+
+      chapterLinks.forEach(function (link) {
+        link.addEventListener("click", function (e) {
+          if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          if (!showcase.getAttribute("data-youtube-id")) return;
+          e.preventDefault();
+          var seconds = Number(link.getAttribute("data-chapter-start"));
+          highlightChapter(seconds);
+          ignoreTimeUntil = Date.now() + 1200;
+          if (!player) {
+            start(seconds);
+          } else if (playerReady) {
+            sendSeek(seconds);
+          } else {
+            pendingSeek = seconds;
+            startHandshake();
+          }
+          showcase.setAttribute("tabindex", "-1");
+          showcase.setAttribute("role", "region");
+          showcase.setAttribute("aria-label", "Episode video player");
+          showcase.focus({ preventScroll: true });
+          var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          showcase.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+        });
+      });
+    }
   }
 
   /* Reveal on scroll, including sections skipped by fast scrolling or anchor links */
