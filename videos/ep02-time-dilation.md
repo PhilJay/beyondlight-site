@@ -6,7 +6,7 @@ Markdown version of https://beyond-light.space/videos/ep02-time-dilation.html ·
 
 [All episodes](https://beyond-light.space/episodes/)
 
-14:56 [Watch on YouTube](https://www.youtube.com/watch?v=I6D-dQ3_jZs)
+14:22 [Watch on YouTube](https://www.youtube.com/watch?v=xadeg187sJg)
 
 Episode 02 · Real-Scale Series
 
@@ -14,9 +14,9 @@ Episode 02 · Real-Scale Series
 
 In her narration, Maya Solis compares a traveling clock with one left far away, on a near-light-speed spacecraft, GPS satellites, white dwarfs, neutron stars and at the edge of the Milky Way's central black hole.
 
-Episode 02 Full Episode 14:56 16:9 Real-Scale Series
+Episode 02 Full Episode 14:22 16:9 Real-Scale Series
 
-[Watch on YouTube](https://www.youtube.com/watch?v=I6D-dQ3_jZs)
+[Watch on YouTube](https://www.youtube.com/watch?v=xadeg187sJg)
 
 Key facts
 
@@ -132,21 +132,20 @@ Light from across the universe is also stretched toward red because space itself
 
 ### Chapters
 
-- [0:00 This is a black hole](https://www.youtube.com/watch?v=I6D-dQ3_jZs&t=0s)
-- [0:38 Meet Maya Solis](https://www.youtube.com/watch?v=I6D-dQ3_jZs&t=38s)
-- [0:53 Time feels steady](https://www.youtube.com/watch?v=I6D-dQ3_jZs&t=53s)
-- [1:18 Speed slows time](https://www.youtube.com/watch?v=I6D-dQ3_jZs&t=78s)
-- [2:48 To Proxima Centauri and back](https://www.youtube.com/watch?v=I6D-dQ3_jZs&t=168s)
-- [3:25 Your phone corrects for it](https://www.youtube.com/watch?v=I6D-dQ3_jZs&t=205s)
-- [4:18 Gravity slows time](https://www.youtube.com/watch?v=I6D-dQ3_jZs&t=258s)
-- [4:48 A white dwarf](https://www.youtube.com/watch?v=I6D-dQ3_jZs&t=288s)
-- [6:21 A neutron star](https://www.youtube.com/watch?v=I6D-dQ3_jZs&t=381s)
-- [8:12 To the center of the Milky Way](https://www.youtube.com/watch?v=I6D-dQ3_jZs&t=492s)
-- [10:30 Speed and gravity together](https://www.youtube.com/watch?v=I6D-dQ3_jZs&t=630s)
-- [10:51 How close could you get?](https://www.youtube.com/watch?v=I6D-dQ3_jZs&t=651s)
-- [12:03 Crossing the event horizon](https://www.youtube.com/watch?v=I6D-dQ3_jZs&t=723s)
-- [13:05 Redshift: how we measure the universe](https://www.youtube.com/watch?v=I6D-dQ3_jZs&t=785s)
-- [14:03 Time is not one river](https://www.youtube.com/watch?v=I6D-dQ3_jZs&t=843s)
+- [0:00 This is a black hole](https://www.youtube.com/watch?v=xadeg187sJg&t=0s)
+- [0:38 Time feels steady](https://www.youtube.com/watch?v=xadeg187sJg&t=38s)
+- [0:56 Speed slows time](https://www.youtube.com/watch?v=xadeg187sJg&t=56s)
+- [2:25 To Proxima Centauri and back](https://www.youtube.com/watch?v=xadeg187sJg&t=145s)
+- [3:02 Your phone corrects for it](https://www.youtube.com/watch?v=xadeg187sJg&t=182s)
+- [3:56 Gravity slows time](https://www.youtube.com/watch?v=xadeg187sJg&t=236s)
+- [4:26 A white dwarf](https://www.youtube.com/watch?v=xadeg187sJg&t=266s)
+- [5:58 A neutron star](https://www.youtube.com/watch?v=xadeg187sJg&t=358s)
+- [7:50 To the center of the Milky Way](https://www.youtube.com/watch?v=xadeg187sJg&t=470s)
+- [10:08 Speed and gravity together](https://www.youtube.com/watch?v=xadeg187sJg&t=608s)
+- [10:29 How close could you get?](https://www.youtube.com/watch?v=xadeg187sJg&t=629s)
+- [11:41 Crossing the event horizon](https://www.youtube.com/watch?v=xadeg187sJg&t=701s)
+- [12:43 Redshift: how we measure the universe](https://www.youtube.com/watch?v=xadeg187sJg&t=763s)
+- [13:41 Time is not one river](https://www.youtube.com/watch?v=xadeg187sJg&t=821s)
 
 ### Further reading & sources
 

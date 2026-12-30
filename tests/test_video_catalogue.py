@@ -144,7 +144,7 @@ class VideoCatalogueTest(unittest.TestCase):
     def test_episode_chapters_link_to_timestamps(self):
         from bs4 import BeautifulSoup
         for page, vid in [("videos/ep01-speed-of-light.html", "v0NwgYcitkQ"),
-                          ("videos/ep02-time-dilation.html", "I6D-dQ3_jZs")]:
+                          ("videos/ep02-time-dilation.html", "xadeg187sJg")]:
             soup = BeautifulSoup((ROOT / page).read_text(encoding="utf-8"), "html.parser")
             self.assertEqual(soup.select_one("#showcase")["data-youtube-id"], vid)
             self.assertFalse(soup.find_all("iframe"), page)

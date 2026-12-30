@@ -24,13 +24,13 @@ window.BL_VIDEOS = [
     type: "episode",
     status: "published",
     episode: "Episode 02",
-    duration: "14:56",
+    duration: "14:22",
     series: "Real-Scale Series",
     summary: "A second here is a second anywhere. Or is it? Carry one clock toward the speed of light and down into deeper and deeper gravity, and watch it fall behind the clock left far away.",
     thumb: "assets/ep02-thumbnail.jpg",
     page: "videos/ep02-time-dilation.html",
-    youtube: "https://www.youtube.com/watch?v=I6D-dQ3_jZs",
-    published: "2026-12-29T22:47:38Z"
+    youtube: "https://www.youtube.com/watch?v=xadeg187sJg",
+    published: "2026-12-30T19:43:49Z"
   },
   {
     id: "ep01-speed-of-light",

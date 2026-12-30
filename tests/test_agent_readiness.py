@@ -195,7 +195,7 @@ class StructuredDataTest(unittest.TestCase):
         v = self.graph("videos/ep02-time-dilation.html")[0]
         self.assertEqual(v["@type"], "VideoObject")
         self.assertEqual(v["name"], "Why Time Slows Down")
-        self.assertEqual(v["duration"], "PT14M56S")
+        self.assertEqual(v["duration"], "PT14M22S")
 
     def test_every_page_has_canonical_lang_and_description(self):
         for page in PAGES:

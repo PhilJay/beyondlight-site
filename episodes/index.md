@@ -10,13 +10,13 @@ Every full-length Beyond Light episode, newest first.
 
 ![Why Time Slows Down: thumbnail](https://beyond-light.space/assets/ep02-thumbnail.jpg)
 
-Episode 02 Duration: 14:56
+Episode 02 Duration: 14:22
 
 ## [Why Time Slows Down](https://beyond-light.space/videos/ep02-time-dilation.html)
 
 A second here is a second anywhere. Or is it? Carry one clock toward the speed of light and down into deeper and deeper gravity, and watch it fall behind the clock left far away.
 
-[Watch on YouTube](https://www.youtube.com/watch?v=I6D-dQ3_jZs)
+[Watch on YouTube](https://www.youtube.com/watch?v=xadeg187sJg)
 
 ![The Speed of Light Is Painfully Slow: thumbnail](https://beyond-light.space/assets/ep01-thumbnail.jpg)
 

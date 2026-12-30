@@ -23,7 +23,7 @@ PAGES = [
 ]
 EPISODES = {
     "videos/ep01-speed-of-light.html": ("ep01", "v0NwgYcitkQ", 528),
-    "videos/ep02-time-dilation.html": ("ep02", "I6D-dQ3_jZs", 896),
+    "videos/ep02-time-dilation.html": ("ep02", "xadeg187sJg", 862),
 }
 
 
