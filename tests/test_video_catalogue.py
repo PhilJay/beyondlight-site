@@ -167,5 +167,31 @@ class VideoCatalogueTest(unittest.TestCase):
                 self.assertNotIn("youtube", script["src"])
 
 
+    def test_card_hover_effects(self):
+        from bs4 import BeautifulSoup
+        sheets = {"css/style.css": (ROOT / "css/style.css").read_text(encoding="utf-8")}
+        for page in ("index.html", "episodes/index.html"):
+            soup = BeautifulSoup((ROOT / page).read_text(encoding="utf-8"), "html.parser")
+            sheets[page] = soup.style.get_text()
+        for name, css in sheets.items():
+            with self.subTest(file=name):
+                effects = css.split("/* Card hover and keyboard focus effects */", 1)[1]
+                hover = effects.split("@media (hover:hover) and (prefers-reduced-motion:no-preference){", 1)[1].split("@media", 1)[0]
+                self.assertIn(".video-track:not(.is-dragging)>a.card:hover", hover)
+                self.assertIn(".archive-item:hover", hover)
+                self.assertIn("transform:translateY(-4px)", hover)
+                self.assertIn("transform:scale(1.03)", hover)
+                self.assertIn("transition:transform 220ms ease-out,box-shadow 220ms ease-out", effects)
+                self.assertIn(".archive-item:focus-within:has(:focus-visible)", effects)
+                self.assertIn(".video-track.is-dragging>a.card{transform:none;box-shadow:none;transition:none}", effects)
+                reduced = effects.split("@media (prefers-reduced-motion:reduce){", 1)[1]
+                self.assertIn("transform:none", reduced)
+                for transition in re.findall(r"transition:([^;}]+)", effects):
+                    if transition in ("none", "none!important"):
+                        continue
+                    for part in transition.split(","):
+                        self.assertIn(part.split()[0], {"transform", "opacity", "box-shadow"})
+
+
 if __name__ == "__main__":
     unittest.main()
