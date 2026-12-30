@@ -2,7 +2,7 @@
 
 > Beyond Light is a space YouTube channel and website hosted by Maya Solis, a fictional storyteller. It explores the cosmos with captivating space facts, mind-bending physics and cinematic real-scale visuals, as full-length episodes and quick Shorts, with honest reality checks whenever time or scale has been adjusted.
 
-Base URL: https://philjay.github.io/beyondlight-site/
+Base URL: https://beyond-light.space/
 
 Channel: https://www.youtube.com/@BeyondLightSpace
 
@@ -21,17 +21,17 @@ Beyond Light is an educational and entertainment project. Figures may be rounded
 
 ## Pages
 
-- [Home](https://philjay.github.io/beyondlight-site/index.md): What Beyond Light is about, the latest episodes and Shorts, and an introduction to Maya Solis.
-- [Episode 01: The Speed of Light Is Painfully Slow](https://philjay.github.io/beyondlight-site/videos/ep01-speed-of-light.md): Companion page for Episode 01 with key scale facts, light travel times from the Sun to the planets, chapters and notes.
-- [Episode 02: Why Time Slows Down](https://philjay.github.io/beyondlight-site/videos/ep02-time-dilation.md): Companion page for Episode 02 with key facts on how speed and gravity slow time, from spacecraft and GPS satellites to white dwarfs, neutron stars and the black hole Sagittarius A*, plus chapters and notes.
+- [Home](https://beyond-light.space/index.md): What Beyond Light is about, the latest episodes and Shorts, and an introduction to Maya Solis.
+- [Episode 01: The Speed of Light Is Painfully Slow](https://beyond-light.space/videos/ep01-speed-of-light.md): Companion page for Episode 01 with key scale facts, light travel times from the Sun to the planets, chapters and notes.
+- [Episode 02: Why Time Slows Down](https://beyond-light.space/videos/ep02-time-dilation.md): Companion page for Episode 02 with key facts on how speed and gravity slow time, from spacecraft and GPS satellites to white dwarfs, neutron stars and the black hole Sagittarius A*, plus chapters and notes.
 
 ## About and legal
 
-- [Imprint](https://philjay.github.io/beyondlight-site/imprint.md): Media owner, purpose of the website, liability and copyright information.
-- [Privacy Notice](https://philjay.github.io/beyondlight-site/privacy.md): What data the static site does and does not process, hosting, and the click-to-load YouTube player.
-- [Terms & Disclaimer](https://philjay.github.io/beyondlight-site/terms.md): Terms of use, the fictional host and synthetic media disclosure, and limitation of liability.
+- [Imprint](https://beyond-light.space/imprint.md): Media owner, purpose of the website, liability and copyright information.
+- [Privacy Notice](https://beyond-light.space/privacy.md): What data the static site does and does not process, hosting, and the click-to-load YouTube player.
+- [Terms & Disclaimer](https://beyond-light.space/terms.md): Terms of use, the fictional host and synthetic media disclosure, and limitation of liability.
 
 ## Optional
 
-- [Sitemap](https://philjay.github.io/beyondlight-site/sitemap.xml): All pages of this website.
+- [Sitemap](https://beyond-light.space/sitemap.xml): All pages of this website.
 - [Beyond Light on YouTube](https://www.youtube.com/@BeyondLightSpace): The official channel with all videos and Shorts.

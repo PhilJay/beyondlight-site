@@ -1,6 +1,6 @@
 > Terms of use and disclaimer of liability for Beyond Light.
 
-Markdown version of https://philjay.github.io/beyondlight-site/terms.html · [llms.txt](https://philjay.github.io/beyondlight-site/llms.txt) · [Sitemap](https://philjay.github.io/beyondlight-site/sitemap.xml)
+Markdown version of https://beyond-light.space/terms.html · [llms.txt](https://beyond-light.space/llms.txt) · [Sitemap](https://beyond-light.space/sitemap.xml)
 
 ← Back to Beyond Light
 
@@ -48,4 +48,4 @@ Austrian law applies, excluding its conflict-of-law rules. Where you are a consu
 
 ---
 
-Beyond Light on YouTube: https://www.youtube.com/@BeyondLightSpace · [Home](https://philjay.github.io/beyondlight-site/) · [Imprint](https://philjay.github.io/beyondlight-site/imprint.md) · [Privacy](https://philjay.github.io/beyondlight-site/privacy.md) · [Terms & Disclaimer](https://philjay.github.io/beyondlight-site/terms.md)
+Beyond Light on YouTube: https://www.youtube.com/@BeyondLightSpace · [Home](https://beyond-light.space/) · [Imprint](https://beyond-light.space/imprint.md) · [Privacy](https://beyond-light.space/privacy.md) · [Terms & Disclaimer](https://beyond-light.space/terms.md)

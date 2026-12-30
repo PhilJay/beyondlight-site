@@ -2,9 +2,9 @@
 
 > Episode 02 of Beyond Light: why time slows down when you move fast or fall deep into gravity, from a spacecraft near the speed of light and GPS satellites to white dwarfs, neutron stars and the black hole at the center of the Milky Way. With Maya Solis.
 
-Markdown version of https://philjay.github.io/beyondlight-site/videos/ep02-time-dilation.html · [llms.txt](https://philjay.github.io/beyondlight-site/llms.txt) · [Sitemap](https://philjay.github.io/beyondlight-site/sitemap.xml)
+Markdown version of https://beyond-light.space/videos/ep02-time-dilation.html · [llms.txt](https://beyond-light.space/llms.txt) · [Sitemap](https://beyond-light.space/sitemap.xml)
 
-[All episodes](https://philjay.github.io/beyondlight-site/index.html#episodes)
+[All episodes](https://beyond-light.space/index.html#episodes)
 
 14:56 [Watch on YouTube](https://www.youtube.com/watch?v=I6D-dQ3_jZs)
 
@@ -160,7 +160,7 @@ Next on Beyond Light
 
 ## More journeys
 
-[All episodes](https://philjay.github.io/beyondlight-site/index.html#episodes)
+[All episodes](https://beyond-light.space/index.html#episodes)
 
 Join the journey
 
@@ -172,4 +172,4 @@ Subscribe to Beyond Light for real-scale visuals, satisfying space facts and a n
 
 ---
 
-Beyond Light on YouTube: https://www.youtube.com/@BeyondLightSpace · [Home](https://philjay.github.io/beyondlight-site/) · [Imprint](https://philjay.github.io/beyondlight-site/imprint.md) · [Privacy](https://philjay.github.io/beyondlight-site/privacy.md) · [Terms & Disclaimer](https://philjay.github.io/beyondlight-site/terms.md)
+Beyond Light on YouTube: https://www.youtube.com/@BeyondLightSpace · [Home](https://beyond-light.space/) · [Imprint](https://beyond-light.space/imprint.md) · [Privacy](https://beyond-light.space/privacy.md) · [Terms & Disclaimer](https://beyond-light.space/terms.md)

@@ -2,9 +2,9 @@
 
 > Episode 01 of Beyond Light: follow a beam of light at true scale, from the Sun to the Moon, Mars, Voyager 1, Proxima Centauri and the edge of what light can ever reach. With Maya Solis.
 
-Markdown version of https://philjay.github.io/beyondlight-site/videos/ep01-speed-of-light.html · [llms.txt](https://philjay.github.io/beyondlight-site/llms.txt) · [Sitemap](https://philjay.github.io/beyondlight-site/sitemap.xml)
+Markdown version of https://beyond-light.space/videos/ep01-speed-of-light.html · [llms.txt](https://beyond-light.space/llms.txt) · [Sitemap](https://beyond-light.space/sitemap.xml)
 
-[All episodes](https://philjay.github.io/beyondlight-site/index.html#episodes)
+[All episodes](https://beyond-light.space/index.html#episodes)
 
 8:48 [Watch on YouTube](https://www.youtube.com/watch?v=v0NwgYcitkQ)
 
@@ -151,7 +151,7 @@ Next on Beyond Light
 
 ## More journeys
 
-[All episodes](https://philjay.github.io/beyondlight-site/index.html#episodes)
+[All episodes](https://beyond-light.space/index.html#episodes)
 
 Join the journey
 
@@ -163,4 +163,4 @@ Subscribe to Beyond Light for real-scale visuals, satisfying space facts and a n
 
 ---
 
-Beyond Light on YouTube: https://www.youtube.com/@BeyondLightSpace · [Home](https://philjay.github.io/beyondlight-site/) · [Imprint](https://philjay.github.io/beyondlight-site/imprint.md) · [Privacy](https://philjay.github.io/beyondlight-site/privacy.md) · [Terms & Disclaimer](https://philjay.github.io/beyondlight-site/terms.md)
+Beyond Light on YouTube: https://www.youtube.com/@BeyondLightSpace · [Home](https://beyond-light.space/) · [Imprint](https://beyond-light.space/imprint.md) · [Privacy](https://beyond-light.space/privacy.md) · [Terms & Disclaimer](https://beyond-light.space/terms.md)

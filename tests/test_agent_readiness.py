@@ -15,7 +15,7 @@ import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASE = "https://philjay.github.io/beyondlight-site/"
+BASE = "https://beyond-light.space/"
 PAGES = {
     "index.html": "index.md",
     "videos/ep01-speed-of-light.html": "videos/ep01-speed-of-light.md",
@@ -100,7 +100,7 @@ class LlmsTxtTest(unittest.TestCase):
         self.assertGreaterEqual(count, 5)
 
     def test_links_resolve_to_existing_files(self):
-        for url in re.findall(r"\]\((https://philjay\.github\.io/beyondlight-site/[^)]*)\)", self.text):
+        for url in re.findall(r"\]\((https://beyond-light\.space/[^)]*)\)", self.text):
             rel = url[len(BASE):] or "index.html"
             self.assertTrue(os.path.exists(os.path.join(ROOT, rel)), f"missing {rel}")
 

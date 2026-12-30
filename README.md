@@ -2,7 +2,7 @@
 
 Official static website for the **Beyond Light** space YouTube channel ([@BeyondLightSpace](https://www.youtube.com/@BeyondLightSpace)).
 
-- **Live site (GitHub Pages):** https://philjay.github.io/beyondlight-site/
+- **Live site (GitHub Pages):** https://beyond-light.space/
 - **Stack:** Pure static HTML, CSS, and vanilla JS — no build step required.
 
 ## Structure

@@ -1,18 +1,18 @@
 > Beyond Light explores the cosmos with captivating space facts, mind-bending physics, and cinematic real-scale visuals — full-length journeys and quick Shorts, hosted by Maya Solis.
 
-Markdown version of https://philjay.github.io/beyondlight-site/ · [llms.txt](https://philjay.github.io/beyondlight-site/llms.txt) · [Sitemap](https://philjay.github.io/beyondlight-site/sitemap.xml)
+Markdown version of https://beyond-light.space/ · [llms.txt](https://beyond-light.space/llms.txt) · [Sitemap](https://beyond-light.space/sitemap.xml)
 
 # The Universe, *Up Close*
 
 Captivating space facts, cosmic mysteries and mind-bending physics — brought to life with cinematic visuals, true-scale perspectives and honest reality checks whenever time or scale has been adjusted.
 
-[Watch on YouTube](https://www.youtube.com/@BeyondLightSpace) [Explore Episode 1](https://philjay.github.io/beyondlight-site/videos/ep01-speed-of-light.html)
+[Watch on YouTube](https://www.youtube.com/@BeyondLightSpace) [Explore Episode 1](https://beyond-light.space/videos/ep01-speed-of-light.html)
 
 Latest videos
 
 ## Episodes & Shorts
 
-![Episode 01 thumbnail: the Sun and a golden pulse of light beside Maya Solis, with the title Why is light so slow?](https://philjay.github.io/beyondlight-site/assets/ep01-thumbnail.jpg) 8:48
+![Episode 01 thumbnail: the Sun and a golden pulse of light beside Maya Solis, with the title Why is light so slow?](https://beyond-light.space/assets/ep01-thumbnail.jpg) 8:48
 
 Episode 01 Full Episode
 
@@ -20,7 +20,7 @@ Episode 01 Full Episode
 
 Light crosses the room before you can blink — yet at true scale, watch it leave the Sun and it barely seems to move.
 
-![Episode 02 thumbnail: a black hole with a glowing amber disk beside a clock, with the words Time stops here](https://philjay.github.io/beyondlight-site/assets/ep02-thumbnail.jpg) 14:56
+![Episode 02 thumbnail: a black hole with a glowing amber disk beside a clock, with the words Time stops here](https://beyond-light.space/assets/ep02-thumbnail.jpg) 14:56
 
 Episode 02 Full Episode
 
@@ -86,4 +86,4 @@ Subscribe to Beyond Light for captivating space facts, cosmic mysteries, real-sc
 
 ---
 
-Beyond Light on YouTube: https://www.youtube.com/@BeyondLightSpace · [Home](https://philjay.github.io/beyondlight-site/) · [Imprint](https://philjay.github.io/beyondlight-site/imprint.md) · [Privacy](https://philjay.github.io/beyondlight-site/privacy.md) · [Terms & Disclaimer](https://philjay.github.io/beyondlight-site/terms.md)
+Beyond Light on YouTube: https://www.youtube.com/@BeyondLightSpace · [Home](https://beyond-light.space/) · [Imprint](https://beyond-light.space/imprint.md) · [Privacy](https://beyond-light.space/privacy.md) · [Terms & Disclaimer](https://beyond-light.space/terms.md)

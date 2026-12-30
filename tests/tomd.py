@@ -4,7 +4,7 @@ import sys, re, os
 from bs4 import BeautifulSoup, NavigableString, Comment, Tag
 from urllib.parse import urljoin
 
-BASE = "https://philjay.github.io/beyondlight-site/"
+BASE = "https://beyond-light.space/"
 PAGES = {
     "index.html": "index.md",
     "videos/ep01-speed-of-light.html": "videos/ep01-speed-of-light.md",

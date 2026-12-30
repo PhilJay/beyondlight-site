@@ -1,6 +1,6 @@
 > Privacy notice for the Beyond Light website.
 
-Markdown version of https://philjay.github.io/beyondlight-site/privacy.html · [llms.txt](https://philjay.github.io/beyondlight-site/llms.txt) · [Sitemap](https://philjay.github.io/beyondlight-site/sitemap.xml)
+Markdown version of https://beyond-light.space/privacy.html · [llms.txt](https://beyond-light.space/llms.txt) · [Sitemap](https://beyond-light.space/sitemap.xml)
 
 ← Back to Beyond Light
 
@@ -42,4 +42,4 @@ Philipp Jahoda · Industriezeile 35, 4020 Linz, Austria · [philjay.librarysup@g
 
 ---
 
-Beyond Light on YouTube: https://www.youtube.com/@BeyondLightSpace · [Home](https://philjay.github.io/beyondlight-site/) · [Imprint](https://philjay.github.io/beyondlight-site/imprint.md) · [Privacy](https://philjay.github.io/beyondlight-site/privacy.md) · [Terms & Disclaimer](https://philjay.github.io/beyondlight-site/terms.md)
+Beyond Light on YouTube: https://www.youtube.com/@BeyondLightSpace · [Home](https://beyond-light.space/) · [Imprint](https://beyond-light.space/imprint.md) · [Privacy](https://beyond-light.space/privacy.md) · [Terms & Disclaimer](https://beyond-light.space/terms.md)
