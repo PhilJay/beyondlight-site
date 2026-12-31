@@ -47,6 +47,19 @@ window.BL_VIDEOS = [
     published: "2026-12-27T11:55:01Z"
   },
   {
+    id: "short-vienna-to-paris",
+    title: "Vienna to Paris in Under Three Minutes",
+    type: "short",
+    status: "published",
+    published: "2026-12-31T19:40:29Z",
+    duration: "0:25",
+    series: "Short",
+    summary: "The International Space Station moves at about 7.66 km per second. It covers the distance from Vienna to Paris in under two and a half minutes and circles Earth about every 92 minutes, so its crew sees around 16 sunrises a day. Parts are sped up here so they can be seen.",
+    thumb: "assets/shorts/vienna-to-paris.webp",
+    thumbWidths: [240, 480, 720],
+    youtube: "https://www.youtube.com/shorts/enJMOOukwMs"
+  },
+  {
     id: "short-moon-is-leaving",
     title: "The Moon Is Leaving",
     type: "short",

@@ -10,6 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SHORTS = [
+    "enJMOOukwMs",
     "VbYh00VLcgc", "DsZA4ft1j-Y", "6L9jc0HcD_g",
     "LtVWXm3yf_g", "-g_CZcfuJTw", "35u8c28iaAA",
 ]
