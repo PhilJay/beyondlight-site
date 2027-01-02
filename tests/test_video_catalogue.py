@@ -231,8 +231,7 @@ class RenderQualityTest(unittest.TestCase):
             for candidate in source["srcset"].split(","):
                 self.assertTrue((ROOT / candidate.strip().split()[0]).is_file(), candidate)
         self.assertEqual((card.img["width"], card.img["height"]), ("2560", "1440"))
-        link3d = card.select_one("a.render-feature-3d")
-        self.assertEqual(link3d["href"], "renders.html#explore-3d")
+        self.assertIsNone(card.select_one("a.render-feature-3d"))
         self.assertEqual(card.select_one("a.btn")["href"], "renders.html")
         self.assertEqual(card.img["loading"], "lazy")
         self.assertIn("Cinematic, high-quality renders", (ROOT / "index.md").read_text(encoding="utf-8"))

@@ -100,8 +100,6 @@ The universe in detail
 
 Nearly twice the detail of Full HD, crafted frame by frame for big screens.
 
-Explore Earth in 3D
-
 [See the renders](https://beyond-light.space/renders.html)
 
 What Beyond Light is about
