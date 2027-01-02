@@ -230,7 +230,7 @@ class RenderQualityTest(unittest.TestCase):
             self.assertNotIn("black-hole", source["srcset"])
             for candidate in source["srcset"].split(","):
                 self.assertTrue((ROOT / candidate.strip().split()[0]).is_file(), candidate)
-        self.assertEqual((card.img["width"], card.img["height"]), ("2560", "1440"))
+        self.assertEqual((card.img["width"], card.img["height"]), ("2160", "1440"))
         self.assertIsNone(card.select_one("a.render-feature-3d"))
         self.assertEqual(card.select_one("a.btn")["href"], "renders.html")
         self.assertEqual(card.img["loading"], "lazy")
