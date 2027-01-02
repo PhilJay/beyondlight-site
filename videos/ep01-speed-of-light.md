@@ -1,6 +1,6 @@
 # The Speed of Light Is Painfully Slow — Episode 01 · Beyond Light
 
-> Episode 01 of Beyond Light: follow a beam of light at true scale, from the Sun to the Moon, Mars, Voyager 1, Proxima Centauri and the edge of what light can ever reach. Narrated by Maya Solis.
+> Episode 01 of Beyond Light: follow a beam of light at true scale, from the Sun to the Moon, Mars, Voyager 1, Proxima Centauri and the edge of what light can ever reach. The full episode features cinematic 1440p renders. Narrated by Maya Solis.
 
 Markdown version of https://beyond-light.space/videos/ep01-speed-of-light.html · [llms.txt](https://beyond-light.space/llms.txt) · [Sitemap](https://beyond-light.space/sitemap.xml)
 
@@ -12,9 +12,9 @@ Episode 01 · Real-Scale Series
 
 # The Speed of Light Is Painfully Slow
 
-We call light the fastest thing in the universe, yet at true scale it can look almost still. Narrated by Maya Solis, this journey follows a beam from the Sun to the Moon, across the Solar System, past Voyager 1 and to the edge of what light can ever reach.
+We call light the fastest thing in the universe, yet at true scale it can look almost still. Narrated by Maya Solis, this journey follows a beam from the Sun to the Moon, across the Solar System, past Voyager 1 and to the edge of what light can ever reach. The full episode features cinematic 1440p renders.
 
-Episode 01 Full Episode 8:48 16:9 Real-Scale Series
+Episode 01 Full Episode 8:48 1440p Real-Scale Series
 
 [Watch on YouTube](https://www.youtube.com/watch?v=v0NwgYcitkQ)
 

@@ -94,11 +94,19 @@ Short
 
 [Watch Short on YouTube](https://www.youtube.com/shorts/35u8c28iaAA)
 
+The universe in detail
+
+## Cinematic 1440p renders
+
+Nearly twice the detail of Full HD, crafted frame by frame for big screens.
+
+[See the renders](https://beyond-light.space/renders.html)
+
 What Beyond Light is about
 
 ## Space, told with wonder & honesty
 
-Every video is built to make the cosmos genuinely captivating, from black holes, exoplanets and cosmic physics to true-scale distances, so the wonder comes from reality itself.
+Beyond Light comes from a real passion for space, and we make every video with care because quality matters to us. Our full episodes bring the universe to life in cinematic 1440p renders, while honest science and reality checks keep the wonder grounded in what's real. From distant black holes to the planets next door, we share it all out of love for the universe.
 
 01
 

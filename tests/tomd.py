@@ -13,6 +13,7 @@ PAGES = {
     "privacy.html": "privacy.md",
     "terms.html": "terms.md",
     "episodes/index.html": "episodes/index.md",
+    "renders.html": "renders.md",
 }
 SKIP_CLASSES = {"sr-only", "scroll-hint", "stars", "play", "play-lg", "tabs", "nav-toggle"}
 BLOCK = {"p", "div", "section", "article", "aside", "header", "footer", "main", "figure", "figcaption",
@@ -151,6 +152,8 @@ class Conv:
                         break
                 else:
                     out.append(link)
+            elif c.name == "a" and "render-episode" in cls:
+                out.append(f"[{self.inline(c).strip()}]({self.url(c.get('href'))})")
             elif c.name == "a" and "btn" in cls:
                 t = self.inline(c).strip()
                 if t: out.append(f"[{t}]({self.url(c.get('href'))})")

@@ -24,6 +24,7 @@ PAGES = {
     "privacy.html": "privacy.md",
     "terms.html": "terms.md",
     "episodes/index.html": "episodes/index.md",
+    "renders.html": "renders.md",
 }
 
 

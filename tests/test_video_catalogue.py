@@ -194,5 +194,73 @@ class VideoCatalogueTest(unittest.TestCase):
                         self.assertIn(part.split()[0], {"transform", "opacity", "box-shadow"})
 
 
+
+class RenderQualityTest(unittest.TestCase):
+    def setUp(self):
+        from bs4 import BeautifulSoup
+        self.parse = lambda rel: BeautifulSoup((ROOT / rel).read_text(encoding="utf-8"), "html.parser")
+
+    def test_episode_quality_badges_and_descriptions(self):
+        for path in sorted((ROOT / "videos").glob("ep*.html")):
+            rel = path.relative_to(ROOT).as_posix()
+            with self.subTest(page=rel):
+                soup = self.parse(rel)
+                chips = soup.select(".ep-meta .chip")
+                self.assertNotIn("16:9", [c.get_text(strip=True) for c in chips])
+                badges = soup.select(".ep-meta .chip-quality")
+                self.assertEqual(len(badges), 1)
+                badge = badges[0]
+                self.assertEqual(badge.get("title"), "Rendered at 2560×1440")
+                self.assertEqual(str(badge.contents[0]), "1440p")
+                self.assertIn(".chip.chip-quality{", soup.style.get_text())
+                self.assertIn("cinematic 1440p renders", soup.select_one(".ep-title .sub").get_text())
+                self.assertIn("cinematic 1440p renders", soup.find("meta", attrs={"name": "description"})["content"])
+                data = json.loads(soup.find("script", type="application/ld+json").string)
+                self.assertIn("cinematic 1440p renders", data["description"])
+
+    def test_homepage_render_quality(self):
+        soup = self.parse("index.html")
+        card = soup.select_one(".render-feature")
+        self.assertIsNotNone(card)
+        self.assertEqual(card.h2.get_text(), "Cinematic 1440p renders")
+        self.assertEqual(card.select_one("a.btn")["href"], "renders.html")
+        self.assertEqual(card.img["loading"], "lazy")
+        self.assertIn("Cinematic 1440p renders", (ROOT / "index.md").read_text(encoding="utf-8"))
+
+    def test_render_gallery(self):
+        from PIL import Image
+        soup = self.parse("renders.html")
+        figures = soup.select(".render-item")
+        self.assertGreaterEqual(len(figures), 8)
+        self.assertLessEqual(len(figures), 12)
+        for i, figure in enumerate(figures):
+            with self.subTest(image=i):
+                img = figure.img
+                self.assertEqual((img["width"], img["height"]), ("2560", "1440"))
+                self.assertTrue(img["alt"])
+                if i == 0:
+                    self.assertEqual(img.get("fetchpriority"), "high")
+                    self.assertNotEqual(img.get("loading"), "lazy")
+                else:
+                    self.assertEqual(img.get("loading"), "lazy")
+                self.assertTrue((ROOT / figure.select_one(".render-episode")["href"]).is_file())
+                full = figure.select_one(".render-open")
+                with Image.open(ROOT / full["href"]) as image:
+                    self.assertEqual(image.size, (2560, 1440))
+                for source in figure.select("source"):
+                    for candidate in source["srcset"].split(","):
+                        self.assertTrue((ROOT / candidate.strip().split()[0]).is_file(), candidate)
+
+        for path in list(ROOT.glob("*.html")) + list((ROOT / "videos").glob("*.html")) + [ROOT / "episodes/index.html"]:
+            doc = self.parse(path.relative_to(ROOT).as_posix())
+            nav = doc.select_one('nav[aria-label="Primary"]')
+            self.assertEqual([a.get_text(strip=True) for a in nav.select("a")], ["Episodes", "Renders", "About"], path.name)
+
+    def test_no_unsupported_quality_claims(self):
+        for path in list(ROOT.glob("*.html")) + list((ROOT / "videos").glob("*")) + list((ROOT / "episodes").glob("*")) + list(ROOT.glob("*.md")):
+            with self.subTest(page=path.name):
+                text = path.read_text(encoding="utf-8")
+                self.assertNotRegex(text, r"(?i)(?:WQHD|4K|Ultra HD)")
+
 if __name__ == "__main__":
     unittest.main()

@@ -19,6 +19,7 @@ PAGES = [
     "privacy.html",
     "terms.html",
     "episodes/index.html",
+    "renders.html",
     "404.html",
 ]
 EPISODES = {
@@ -329,7 +330,7 @@ class SharingTest(unittest.TestCase):
                     path = local(url)
                     self.assertTrue(os.path.exists(os.path.join(ROOT, path)), url)
 
-                main_type = "VideoObject" if page in EPISODES else ("CollectionPage" if page == "episodes/index.html" else "WebPage")
+                main_type = "VideoObject" if page in EPISODES else ("CollectionPage" if page in ("episodes/index.html", "renders.html") else "WebPage")
                 main = [n for n in all_nodes if n.get("@type") == main_type]
                 self.assertEqual(len(main), 1)
                 main = main[0]

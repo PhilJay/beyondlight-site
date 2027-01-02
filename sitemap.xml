@@ -2,15 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://beyond-light.space/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://beyond-light.space/videos/ep01-speed-of-light.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://beyond-light.space/videos/ep02-time-dilation.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://beyond-light.space/imprint.html</loc>
@@ -27,5 +27,9 @@
   <url>
     <loc>https://beyond-light.space/episodes/</loc>
     <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://beyond-light.space/renders.html</loc>
+    <lastmod>2027-01-02</lastmod>
   </url>
 </urlset>
