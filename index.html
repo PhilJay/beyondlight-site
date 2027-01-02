@@ -77,6 +77,8 @@
 .render-feature-copy p{color:var(--ink-2);margin:0 0 26px;font-size:17px;line-height:1.6}
 #about .section-head>p{max-width:560px}
 @media(max-width:780px){.render-feature-section{padding-bottom:64px}.render-feature{grid-template-columns:1fr}.render-feature-copy{padding:24px 20px}.render-feature-copy h2{font-size:30px}.render-feature-copy p{font-size:16px}}
+.render-feature-copy .render-feature-3d{display:inline-flex;align-items:center;gap:6px;margin:-10px 0 18px;color:var(--gold-2);font-family:var(--display);font-weight:600;font-size:16px;text-decoration:underline;text-decoration-color:rgba(245,185,91,.4);text-underline-offset:4px}
+.render-feature-copy .render-feature-3d:hover{color:#fff}
 </style>
 <script type="application/ld+json">
 {
@@ -256,11 +258,12 @@
   <section class="render-feature-section" aria-labelledby="render-feature-title">
     <div class="wrap">
       <div class="render-feature">
-        <a class="render-feature-media" href="renders.html" tabindex="-1" aria-hidden="true"><picture><source type="image/avif" srcset="assets/renders/black-hole-480.avif 480w, assets/renders/black-hole-640.avif 640w, assets/renders/black-hole-1280.avif 1280w, assets/renders/black-hole-2560.avif 2560w" sizes="(max-width: 780px) calc(100vw - 36px), (max-width: 1248px) 55vw, 655px"><source type="image/webp" srcset="assets/renders/black-hole-480.webp 480w, assets/renders/black-hole-640.webp 640w, assets/renders/black-hole-1280.webp 1280w, assets/renders/black-hole-2560.webp 2560w" sizes="(max-width: 780px) calc(100vw - 36px), (max-width: 1248px) 55vw, 655px"><img src="assets/renders/black-hole-1280.webp" alt="" width="2560" height="1440" loading="lazy" decoding="async"></picture></a>
+        <a class="render-feature-media" href="renders.html" tabindex="-1" aria-hidden="true"><picture><source type="image/avif" srcset="assets/renders/earth-640.avif 640w, assets/renders/earth-960.avif 960w, assets/renders/earth-1280.avif 1280w, assets/renders/earth-2560.avif 2560w" sizes="(max-width: 780px) calc(100vw - 36px), (max-width: 1248px) 55vw, 655px"><source type="image/webp" srcset="assets/renders/earth-640.webp 640w, assets/renders/earth-960.webp 960w, assets/renders/earth-1280.webp 1280w, assets/renders/earth-2560.webp 2560w" sizes="(max-width: 780px) calc(100vw - 36px), (max-width: 1248px) 55vw, 655px"><img src="assets/renders/earth-1280.webp" alt="" width="2560" height="1440" loading="lazy" decoding="async"></picture></a>
         <div class="render-feature-copy">
           <span class="kicker gold">The universe in detail</span>
-          <h2 id="render-feature-title">Cinematic 1440p renders</h2>
+          <h2 id="render-feature-title">Cinematic, high-quality renders</h2>
           <p>Nearly twice the detail of Full HD, crafted frame by frame for big screens.</p>
+          <a class="render-feature-3d" href="renders.html#explore-3d">Explore Earth in 3D <span aria-hidden="true">→</span></a>
           <a class="btn btn-gold" href="renders.html">See the renders <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </div>

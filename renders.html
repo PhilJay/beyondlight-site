@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cinematic 1440p Renders — Beyond Light</title>
+<title>High-Quality Cinematic Renders — Beyond Light</title>
 <meta name="description" content="Explore cinematic 1440p renders from Beyond Light episodes: Earth, the Sun, the planets, a neutron star and the black hole at the center of the Milky Way.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://beyond-light.space/renders.html">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Beyond Light">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Cinematic 1440p Renders — Beyond Light">
+<meta property="og:title" content="High-Quality Cinematic Renders — Beyond Light">
 <meta property="og:description" content="Explore cinematic 1440p renders from Beyond Light episodes: Earth, the Sun, the planets, a neutron star and the black hole at the center of the Milky Way.">
 <meta property="og:url" content="https://beyond-light.space/renders.html">
 <meta property="og:image" content="https://beyond-light.space/assets/og-beyond-light.jpg">
@@ -23,7 +23,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Sunrise over Earth&#x27;s curved horizon, seen from space against a starry sky">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Cinematic 1440p Renders — Beyond Light">
+<meta name="twitter:title" content="High-Quality Cinematic Renders — Beyond Light">
 <meta name="twitter:description" content="Explore cinematic 1440p renders from Beyond Light episodes: Earth, the Sun, the planets, a neutron star and the black hole at the center of the Milky Way.">
 <meta name="twitter:image" content="https://beyond-light.space/assets/og-beyond-light.jpg">
 <meta name="twitter:image:alt" content="Sunrise over Earth&#x27;s curved horizon, seen from space against a starry sky">
@@ -108,6 +108,35 @@
 .render-lightbox-stage img{width:100%;height:100%;object-fit:contain}
 @media(max-width:780px){.renders-page{padding:108px 0 56px}.renders-intro{margin-bottom:26px}.renders-intro>p{font-size:17px}.renders-grid{grid-template-columns:1fr;gap:18px}.render-item figcaption{padding:16px}.render-item h2{font-size:21px}.renders-end{margin-top:36px}}
 .chip.chip-quality{color:var(--gold-2);border-color:rgba(245,185,91,.75);background:linear-gradient(135deg,rgba(245,185,91,.24),rgba(245,185,91,.10));box-shadow:0 0 18px -6px rgba(245,185,91,.65);text-transform:none;letter-spacing:.04em}.chip.chip-quality::before{content:"";width:6px;height:6px;flex:none;background:var(--gold-2);transform:rotate(45deg);box-shadow:0 0 8px rgba(255,210,125,.8)}
+/* Interactive 3D globe on the renders page */
+.globe-stage [hidden]{display:none!important}
+.globe-section{margin-top:72px;scroll-margin-top:calc(var(--nav-h) + 16px)}
+.globe-head{max-width:760px;margin-bottom:24px}
+.globe-head h2{font-size:clamp(30px,3.6vw,46px);margin:12px 0 12px}
+.globe-head p{margin:0;color:var(--ink-2);font-size:17px;line-height:1.6}
+.globe-stage{position:relative;overflow:hidden;aspect-ratio:16/9;border:1px solid rgba(245,185,91,.28);border-radius:var(--r);background:radial-gradient(ellipse at 50% 50%,#070c1a,#020409 75%);box-shadow:0 30px 80px -40px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.04)}
+.globe-poster-wrap,.globe-poster{position:absolute;inset:0;width:100%;height:100%}
+.globe-poster{object-fit:cover;transition:opacity .5s ease}
+.globe-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity .6s ease}
+.globe-canvas:active{cursor:grabbing}
+.globe-stage.is-active .globe-canvas{opacity:1}
+.globe-stage.is-active .globe-poster{opacity:0}
+.globe-start{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);margin:0;z-index:3;min-height:48px;padding:12px 24px;font-size:16px;box-shadow:0 10px 40px -8px rgba(0,0,0,.8),0 0 0 6px rgba(4,7,15,.35)}
+.globe-start[disabled]{cursor:progress;opacity:.85}
+.globe-stage.is-loading::after{content:"";position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:3px solid rgba(255,255,255,.15);border-top-color:var(--gold-2);animation:globe-spin 1s linear infinite;z-index:3}
+@keyframes globe-spin{to{transform:rotate(360deg)}}
+.globe-ui{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;gap:10px;z-index:3;pointer-events:none}
+.globe-toggle,.globe-zoom{display:flex;gap:4px;padding:4px;border:1px solid var(--line-strong);border-radius:999px;background:rgba(4,7,15,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);pointer-events:auto}
+.globe-zoom{border-radius:999px}
+.globe-ui button{min-width:44px;min-height:40px;padding:6px 16px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font-family:var(--display);font-weight:600;font-size:15px;cursor:pointer}
+.globe-ui button[aria-pressed="true"]{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#1a1205}
+.globe-ui button:hover{color:#fff}
+.globe-ui button[aria-pressed="true"]:hover{color:#1a1205}
+.globe-hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);margin:0;padding:6px 14px;border-radius:999px;background:rgba(4,7,15,.62);color:var(--ink-2);font-family:var(--mono);font-size:12px;white-space:nowrap;z-index:3;pointer-events:none}
+.globe-fallback{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);width:min(88%,520px);margin:0;padding:10px 16px;border-radius:12px;background:rgba(4,7,15,.82);color:var(--ink);text-align:center;font-size:15px;z-index:3}
+.globe-credit{margin:14px 0 0;color:var(--muted);font-size:13px;line-height:1.6}
+@media(max-width:780px){.globe-section{margin-top:48px}.globe-stage{aspect-ratio:4/5}.globe-hint{display:none}.globe-start{bottom:7%}}
+@media(prefers-reduced-motion:reduce){.globe-stage.is-loading::after{animation-duration:2.4s}.globe-canvas,.globe-poster{transition:none}}
 </style>
 <script type="application/ld+json">
 {
@@ -115,7 +144,7 @@
   "@type": "CollectionPage",
   "@id": "https://beyond-light.space/renders.html#webpage",
   "url": "https://beyond-light.space/renders.html",
-  "name": "Cinematic 1440p Renders — Beyond Light",
+  "name": "High-Quality Cinematic Renders — Beyond Light",
   "description": "Explore cinematic 1440p renders from Beyond Light episodes: Earth, the Sun, the planets, a neutron star and the black hole at the center of the Milky Way.",
   "inLanguage": "en",
   "isPartOf": {
@@ -130,7 +159,7 @@
   },
   "mainEntity": {
     "@type": "ImageGallery",
-    "name": "Cinematic 1440p Renders",
+    "name": "High-Quality Cinematic Renders",
     "associatedMedia": [
       {
         "@type": "ImageObject",
@@ -270,7 +299,7 @@
     <div class="wrap">
       <div class="renders-intro">
         <span class="kicker gold">Beyond Light gallery</span>
-        <h1 id="renders-title">Cinematic <em>1440p</em> Renders</h1>
+        <h1 id="renders-title"><em>High-Quality</em> Cinematic Renders</h1>
         <p>From sunrise over Earth to the edge of a black hole, these stills come straight from our full episodes. Every episode is crafted frame by frame, with nearly twice the detail of Full HD, for big screens.</p>
         <span class="chip chip-quality" title="Rendered at 2560×1440">1440p<span class="sr-only"> — rendered at 2560×1440</span></span>
       </div>
@@ -373,6 +402,31 @@
         </figure>
       </div>
       <p class="renders-note">Select any image to view it at its full 2560×1440 resolution. Some views are framed or scaled to make distant objects visible; the episodes point out changes to time and scale.</p>
+      <section class="globe-section" id="explore-3d" aria-labelledby="globe-title">
+        <div class="globe-head">
+          <span class="kicker gold">Interactive 3D</span>
+          <h2 id="globe-title">Explore Earth in 3D</h2>
+          <p>Spin our home planet and watch city lights glow on the night side, or switch to the Moon. Drag to rotate, and pinch or scroll to zoom.</p>
+        </div>
+        <div class="globe-stage" id="globe-stage">
+          <picture class="globe-poster-wrap"><source type="image/avif" srcset="assets/globe/earth-poster-640.avif 640w, assets/globe/earth-poster-960.avif 960w, assets/globe/earth-poster-1440.avif 1440w" sizes="(max-width: 620px) calc(100vw - 36px), (max-width: 1248px) calc(100vw - 48px), 1200px"><source type="image/webp" srcset="assets/globe/earth-poster-640.webp 640w, assets/globe/earth-poster-960.webp 960w, assets/globe/earth-poster-1440.webp 1440w" sizes="(max-width: 620px) calc(100vw - 36px), (max-width: 1248px) calc(100vw - 48px), 1200px"><img class="globe-poster" src="assets/globe/earth-poster-960.webp" alt="Earth rendered in 3D against a starfield, with Africa, Europe and Asia in daylight and a blue atmospheric glow along the edge." width="1440" height="810" loading="lazy" decoding="async"></picture>
+          <button class="btn btn-gold globe-start" id="globe-start" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.8 5.7 3.8 9s-1.2 6.3-3.8 9c-2.6-2.7-3.8-5.7-3.8-9S9.4 5.7 12 3z"/></svg><span>Tap to explore in 3D</span></button>
+          <div class="globe-ui" id="globe-ui" hidden>
+            <div class="globe-toggle" role="group" aria-label="Choose a world">
+              <button type="button" data-body="earth" aria-pressed="true">Earth</button>
+              <button type="button" data-body="moon" aria-pressed="false">Moon</button>
+            </div>
+            <div class="globe-zoom" role="group" aria-label="Zoom">
+              <button type="button" data-zoom="0.85" aria-label="Zoom in">+</button>
+              <button type="button" data-zoom="1.18" aria-label="Zoom out">&minus;</button>
+            </div>
+          </div>
+          <p class="globe-fallback" id="globe-fallback" hidden></p>
+          <p class="globe-hint" id="globe-hint" data-hint="Drag to rotate · Scroll or pinch to zoom · Arrow keys to rotate" hidden>Drag to rotate · Scroll or pinch to zoom · Arrow keys to rotate</p>
+        </div>
+        <p class="globe-credit">Textures: NASA Earth Observatory Blue Marble and Black Marble (Earth), NASA's Scientific Visualization Studio CGI Moon Kit (Moon). Rendered live in your browser.</p>
+        <p class="sr-only" id="globe-status" role="status" aria-live="polite"></p>
+      </section>
       <div class="renders-end">
         <h2>See these worlds in motion.</h2>
         <a class="btn btn-gold" href="episodes/">Explore all episodes</a>
@@ -411,6 +465,7 @@
 </footer>
 
 <script src="js/main.js?v=20261230-cards" defer></script>
+<script src="js/globe-loader.js" defer></script>
 <dialog class="render-lightbox" id="render-lightbox" aria-label="Full-size render">
   <div class="render-lightbox-bar"><p id="render-lightbox-title"></p><button type="button" id="render-lightbox-close">Close</button></div>
   <div class="render-lightbox-stage"><picture><source id="render-lightbox-avif" type="image/avif"><img id="render-lightbox-img" alt="" width="2560" height="1440"></picture></div>

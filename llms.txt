@@ -25,7 +25,7 @@ Beyond Light is an educational and entertainment project. Figures may be rounded
 - [All episodes](https://beyond-light.space/episodes/index.md): All published full-length Beyond Light episodes, newest first, with links to each episode page and YouTube.
 - [Episode 01: The Speed of Light Is Painfully Slow](https://beyond-light.space/videos/ep01-speed-of-light.md): Companion page for Episode 01 with key scale facts, light travel times from the Sun to the planets, chapters and notes.
 - [Episode 02: Why Time Slows Down](https://beyond-light.space/videos/ep02-time-dilation.md): Companion page for Episode 02 with key facts on how speed and gravity slow time, from spacecraft and GPS satellites to white dwarfs, neutron stars and the black hole Sagittarius A*, plus chapters and notes.
-- [Cinematic 1440p Renders](https://beyond-light.space/renders.md): Gallery of stills from the full episodes, available at 2560×1440, with links to the episodes they come from.
+- [High-Quality Cinematic Renders](https://beyond-light.space/renders.md): Gallery of stills from the full episodes, available at 2560×1440, with links to the episodes they come from.
 
 ## Shorts
 

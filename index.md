@@ -96,9 +96,11 @@ Short
 
 The universe in detail
 
-## Cinematic 1440p renders
+## Cinematic, high-quality renders
 
 Nearly twice the detail of Full HD, crafted frame by frame for big screens.
+
+Explore Earth in 3D
 
 [See the renders](https://beyond-light.space/renders.html)
 

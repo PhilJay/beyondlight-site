@@ -222,10 +222,20 @@ class RenderQualityTest(unittest.TestCase):
         soup = self.parse("index.html")
         card = soup.select_one(".render-feature")
         self.assertIsNotNone(card)
-        self.assertEqual(card.h2.get_text(), "Cinematic 1440p renders")
+        self.assertEqual(card.h2.get_text(), "Cinematic, high-quality renders")
+        self.assertNotIn("1440p", card.h2.get_text())
+        self.assertIn("earth-", card.img["src"])
+        for source in card.select("source"):
+            self.assertIn("earth-", source["srcset"])
+            self.assertNotIn("black-hole", source["srcset"])
+            for candidate in source["srcset"].split(","):
+                self.assertTrue((ROOT / candidate.strip().split()[0]).is_file(), candidate)
+        self.assertEqual((card.img["width"], card.img["height"]), ("2560", "1440"))
+        link3d = card.select_one("a.render-feature-3d")
+        self.assertEqual(link3d["href"], "renders.html#explore-3d")
         self.assertEqual(card.select_one("a.btn")["href"], "renders.html")
         self.assertEqual(card.img["loading"], "lazy")
-        self.assertIn("Cinematic 1440p renders", (ROOT / "index.md").read_text(encoding="utf-8"))
+        self.assertIn("Cinematic, high-quality renders", (ROOT / "index.md").read_text(encoding="utf-8"))
 
     def test_render_gallery(self):
         from PIL import Image
@@ -261,6 +271,50 @@ class RenderQualityTest(unittest.TestCase):
             with self.subTest(page=path.name):
                 text = path.read_text(encoding="utf-8")
                 self.assertNotRegex(text, r"(?i)(?:WQHD|4K|Ultra HD)")
+
+class GlobeTest(unittest.TestCase):
+    def setUp(self):
+        from bs4 import BeautifulSoup
+        self.soup = BeautifulSoup((ROOT / "renders.html").read_text(encoding="utf-8"), "html.parser")
+
+    def test_renders_headline_uses_high_quality(self):
+        self.assertEqual(self.soup.h1.get_text(), "High-Quality Cinematic Renders")
+        self.assertEqual(self.soup.h1.em.get_text(), "High-Quality")
+        self.assertEqual(self.soup.title.get_text(), "High-Quality Cinematic Renders — Beyond Light")
+        for prop in ("og:title", "twitter:title"):
+            tag = self.soup.find("meta", attrs={"property": prop}) or self.soup.find("meta", attrs={"name": prop})
+            self.assertNotIn("1440p", tag["content"])
+        # The small badge keeps 1440p.
+        self.assertEqual(str(self.soup.select_one(".renders-intro .chip-quality").contents[0]), "1440p")
+
+    def test_globe_loads_only_on_demand(self):
+        section = self.soup.select_one("section#explore-3d")
+        self.assertIsNotNone(section)
+        self.assertEqual(section.h2.get_text(), "Explore Earth in 3D")
+        start = section.select_one("button#globe-start")
+        self.assertIn("Tap to explore in 3D", start.get_text())
+        poster = section.select_one("img.globe-poster")
+        self.assertEqual(poster["loading"], "lazy")
+        self.assertTrue(poster["alt"])
+        for source in section.select("source"):
+            for candidate in source["srcset"].split(","):
+                self.assertTrue((ROOT / candidate.strip().split()[0]).is_file(), candidate)
+        self.assertTrue(section.select_one(".globe-fallback") is not None)
+        self.assertIn("NASA", section.select_one(".globe-credit").get_text())
+        self.assertEqual(sorted(b["data-body"] for b in section.select("[data-body]")), ["earth", "moon"])
+        html = (ROOT / "renders.html").read_text(encoding="utf-8")
+        self.assertNotIn('globe3d.js"', html.replace("js/globe-loader.js", ""))
+        self.assertNotRegex(html, r"<link[^>]+globe")
+        loader = (ROOT / "js/globe-loader.js").read_text(encoding="utf-8")
+        self.assertIn('import("./globe3d.js")', loader)
+        self.assertNotIn("IntersectionObserver", loader)
+        bundle = (ROOT / "js/globe3d.js").read_text(encoding="utf-8")
+        self.assertIn("reducedMotion", bundle)
+        for tex in ("earth-day", "earth-night", "earth-clouds", "earth-specular", "moon"):
+            for size in ("2k", "4k"):
+                self.assertTrue((ROOT / f"assets/globe/{tex}-{size}.webp").is_file(), f"{tex}-{size}")
+        # No CDN: three.js is bundled locally.
+        self.assertNotRegex(bundle, r"https?://(cdn|unpkg|cdnjs)")
 
 if __name__ == "__main__":
     unittest.main()

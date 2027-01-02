@@ -4,7 +4,7 @@ Markdown version of https://beyond-light.space/renders.html · [llms.txt](https:
 
 Beyond Light gallery
 
-# Cinematic *1440p* Renders
+# *High-Quality* Cinematic Renders
 
 From sunrise over Earth to the edge of a black hole, these stills come straight from our full episodes. Every episode is crafted frame by frame, with nearly twice the detail of Full HD, for big screens.
 
@@ -83,6 +83,16 @@ The spiral arms of our galaxy, seen on the way to its center.
 [Episode 02 · Why Time Slows Down](https://beyond-light.space/videos/ep02-time-dilation.html)
 
 Select any image to view it at its full 2560×1440 resolution. Some views are framed or scaled to make distant objects visible; the episodes point out changes to time and scale.
+
+Interactive 3D
+
+## Explore Earth in 3D
+
+Spin our home planet and watch city lights glow on the night side, or switch to the Moon. Drag to rotate, and pinch or scroll to zoom.
+
+Drag to rotate · Scroll or pinch to zoom · Arrow keys to rotate
+
+Textures: NASA Earth Observatory Blue Marble and Black Marble (Earth), NASA's Scientific Visualization Studio CGI Moon Kit (Moon). Rendered live in your browser.
 
 ## See these worlds in motion.
 
