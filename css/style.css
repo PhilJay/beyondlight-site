@@ -898,4 +898,4 @@ table.scale tr:last-child td{border-bottom:0}
 @media(prefers-reduced-motion:reduce){.globe-stage.is-loading::after{animation-duration:2.4s}.globe-canvas,.globe-poster{transition:none}}
 .render-feature-copy .render-feature-3d{display:inline-flex;align-items:center;gap:6px;margin:-10px 0 18px;color:var(--gold-2);font-family:var(--display);font-weight:600;font-size:16px;text-decoration:underline;text-decoration-color:rgba(245,185,91,.4);text-underline-offset:4px}
 .render-feature-copy .render-feature-3d:hover{color:#fff}
-.render-feature-copy .render-feature-3d span{text-decoration:none}
+
